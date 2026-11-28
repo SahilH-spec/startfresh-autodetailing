@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import CheckList from '../components/CheckList.astro';
+import { Image } from 'astro:assets';
+import { biz, telHref } from '../data/business';
+import { photos } from '../data/photos';
+
+const crumbs = [{ name: 'Gift cards', href: '/gift-cards/' }];
+---
+<Base
+  title="Car Detailing Gift Cards | Start Fresh Auto Detailing"
+  description="Give a fresh start. Digital car detailing gift cards for Garland, Richardson, Plano and nearby: $100, $229 or $269, sent by email or text. No expiration."
+  crumbs={crumbs}
+  mbarCta={{ href: biz.giftCardUrl, label: 'Buy a gift card' }}
+>
+  <section class="hero">
+    <div class="slashes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span class="kicker">Gift cards</span>Give a fresh start.</h1>
+        <p class="sub">A detailed car is a gift people actually use. Choose an amount, add a message, and it's sent by email or text.</p>
+        <div class="btns"><a class="btn" href={biz.giftCardUrl}>Buy a gift card</a></div>
+        <ul class="trust"><li>No expiration</li><li>Sent by email or text</li><li>Mobile or drop-off</li></ul>
+      </div>
+      <div class="hero-img">
+        <Image src={photos.bmwBlue.src} alt={photos.bmwBlue.alt} widths={[480, 680]} sizes="(max-width: 860px) 100vw, 460px" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split top-align">
+      <div>
+        <span class="eyebrow">Popular amounts</span>
+        <h2 class="h2">Pick an amount</h2>
+        <div class="tbl-wrap">
+          <table class="pt">
+            <tbody>
+              <tr><th scope="row">$229<small>A Full Detail on a sedan or coupe</small></th></tr>
+              <tr><th scope="row">$269<small>A Full Detail on a mid-size SUV or crossover</small></th></tr>
+              <tr><th scope="row">$100<small>Put toward any detail package or add-on</small></th></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:18px"><a class="btn" href={biz.giftCardUrl}>Buy a gift card</a></p>
+      </div>
+      <div class="panel">
+        <h3>Good to know</h3>
+        <CheckList items={[
+          'Sent by email or text, so it works as a last-minute gift',
+          'No expiration date',
+          'Good toward any detail package or add-on',
+          'Mobile in their driveway, or drop-off at our Garland garage',
+          'Not redeemable for cash',
+        ]} />
+        <p class="muted" style="margin:0;font-size:14.5px">Questions? Call or text <a href={telHref}>{biz.phone}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

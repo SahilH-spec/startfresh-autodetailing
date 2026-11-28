@@ -10,6 +10,7 @@ export const biz = {
   city: 'Garland',
   region: 'TX',
   bookUrl: 'https://app.squareup.com/appointments/book/7mpxuglxq3i4wy/LPJ7BN58FR9GA/start',
+  giftCardUrl: 'https://app.squareup.com/gift/MLZTAQD8Y9HGQ/order/',
   squareWidget: 'https://square.site/appointments/buyer/widget/7mpxuglxq3i4wy/LPJ7BN58FR9GA.js',
   hours: 'Saturday and Sunday, first appointments around 8–9 am',
   hoursShort: 'Sat & Sun from about 8 am',
