@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { Image } from 'astro:assets';
+import { posts, fmtDate } from '../../data/blog';
+import { biz } from '../../data/business';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const i = posts.findIndex((p) => p.slug === slug);
+const post = posts[i];
+const related = [1, 2, 3].map((n) => posts[(i + n) % posts.length]);
+const path = `/blog/${post.slug}/`;
+const crumbs = [{ name: 'Learn', href: '/blog/' }, { name: post.headline, href: path }];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.headline,
+  description: post.description,
+  datePublished: post.date,
+  dateModified: post.date,
+  image: new URL(post.photo.src.src, biz.url).href,
+  author: { '@type': 'Organization', name: biz.name, url: `${biz.url}/` },
+  publisher: { '@id': `${biz.url}/#business` },
+  mainEntityOfPage: new URL(path, biz.url).href,
+};
+---
+<Base title={post.title} description={post.description} crumbs={crumbs} schema={[schema]} ogImage={post.photo.src.src}>
+  <PageHero kicker={post.category} title={post.headline} crumbs={crumbs}>
+    <p>{post.intro}</p>
+    <p class="post-meta">By the Start Fresh team · {fmtDate(post.date)}{post.readMin ? ` · ${post.readMin} min read` : ''}</p>
+  </PageHero>
+
+  <div class="wrap post-wrap">
+    <article class="post">
+      <figure class="lead-img">
+        <Image src={post.photo.src} alt={post.imageAlt} widths={[480, 760]} sizes="(max-width: 800px) 100vw, 760px" loading="eager" />
+      </figure>
+      <Fragment set:html={post.body} />
+    </article>
+
+    <section class="related" aria-label="More guides">
+      <h2>Keep reading</h2>
+      <div class="cards">
+        {related.map((r) => (
+          <a class="card" href={`/blog/${r.slug}/`}>
+            <div class="ci"><Image src={r.photo.src} alt="" widths={[360]} sizes="(max-width: 760px) 100vw, 250px" loading="lazy" /></div>
+            <div class="cb"><h3>{r.headline}</h3><span class="go">Read →</span></div>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:16px"><a href="/blog/">All guides →</a></p>
+    </section>
+  </div>
+
+  <CtaBand />
+</Base>
