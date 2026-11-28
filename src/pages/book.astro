@@ -11,11 +11,11 @@ const faqItems = [faqs.deposit, faqs.cancel, faqs.hours, faqs.minimum];
 ---
 <Base
   title="Book a Mobile Car Detail | Start Fresh Auto Detailing"
-  description="Book your mobile car detail online in about a minute, or text your ZIP, vehicle and photos for a quote. No deposit, pay after the final walkthrough."
+  description="Book a mobile or drop-off car detail online in about a minute, or text your ZIP, vehicle and photos for a quote. No deposit, pay after the final walkthrough."
   crumbs={crumbs}
 >
   <PageHero kicker="Book" title="Book your detail" crumbs={crumbs}>
-    <p>Two ways to book: pick a time online, or text us your ZIP, vehicle and 2–3 photos and we'll reply within minutes during the day. No deposit either way.</p>
+    <p>Two ways to book: pick a time online, or text us your ZIP, vehicle and 2–3 photos and we'll reply within minutes during the day. Choose mobile (we come to you) or drop-off at our Garland garage ({biz.dropOffShort}). No deposit either way.</p>
   </PageHero>
 
   <section class="sec" id="online">
@@ -62,6 +62,12 @@ const faqItems = [faqs.deposit, faqs.cancel, faqs.hours, faqs.minimum];
           <label>Year, make and model
             <input name="vehicle" placeholder="e.g. 2021 Honda CR-V" autocomplete="off" required />
           </label>
+          <label>Where
+            <select name="where">
+              <option>Mobile: come to me</option>
+              <option>Drop-off at your Garland garage</option>
+            </select>
+          </label>
           <label>Service
             <select name="service">
               <option>Full Detail</option>
@@ -106,7 +112,7 @@ const faqItems = [faqs.deposit, faqs.cancel, faqs.hours, faqs.minimum];
         var z = f.zip.value.replace(/\D/g, '').slice(0, 5); f.zip.value = z;
         if (z.length < 5) { msg.textContent = ''; msg.className = 'zipmsg'; return; }
         if (allowed.has(z)) { msg.textContent = 'Good news: you’re in our service area.'; msg.className = 'zipmsg ok'; }
-        else { msg.textContent = 'You may be outside our usual 30-minute area. Send it anyway and we’ll quote a travel fee if we can fit you in.'; msg.className = 'zipmsg warn'; }
+        else { msg.textContent = 'You may be outside our usual 30-minute mobile area. Send it anyway and we’ll quote a travel fee, or choose drop-off at our Garland garage (no travel fee).'; msg.className = 'zipmsg warn'; }
       });
       f.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -116,6 +122,7 @@ const faqItems = [faqs.deposit, faqs.cancel, faqs.hours, faqs.minimum];
           'Hi Start Fresh! Quote request:',
           'ZIP: ' + f.zip.value,
           'Vehicle: ' + f.vehicle.value.trim() + ' (' + f.size.value + ')',
+          'Where: ' + f.where.value,
           'Service: ' + f.service.value,
           'Pet hair: ' + f.pets.value,
           'When: ' + f.day.value

@@ -34,7 +34,7 @@ const related = packages.filter((x) => x.id !== p.id);
     faqSchema(faqItems),
   ]}
 >
-  <PageHero kicker="Mobile detailing · Garland & nearby" title={h1} crumbs={crumbs}>
+  <PageHero kicker="Mobile or drop-off · Garland & nearby" title={h1} crumbs={crumbs}>
     <div class="price-tag">from ${p.prices[0]} <small>· {p.time} on site</small></div>
     <p>{intro}</p>
     <div class="btns"><BookBtn /><a class="btn light" href={smsHref}>Text us a photo</a></div>
@@ -67,7 +67,7 @@ const related = packages.filter((x) => x.id !== p.id);
         <p>The price you see is the price you pay for a typical car in your vehicle size. Add-ons such as pet hair are quoted from your photos before we start.</p>
       </div>
       <PriceTable only={p.id} caption={`${p.name} prices`} />
-      <p class="tbl-note">Not sure of your size? Text us the year, make and model. <a href="/pricing/#add-ons">See add-ons and ways to save</a>.</p>
+      <p class="tbl-note">Same price mobile or at our Garland garage. Not sure of your size? Text us the year, make and model. <a href="/pricing/#add-ons">See add-ons and ways to save</a>.</p>
     </div>
   </section>
 

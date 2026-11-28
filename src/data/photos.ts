@@ -30,7 +30,7 @@ export const photos = {
   camaroDoor: { src: camaroDoor, alt: 'Black Chevrolet Camaro with a deep gloss, door open at sunset', kind: 'exterior' },
   audiWheel: { src: audiWheel, alt: 'Clean Audi wheel and tire on a white car', kind: 'exterior' },
   ramBA: { src: ramBA, alt: 'Before and after: muddy black Ram 2500 truck, then washed and shining', kind: 'exterior', beforeAfter: true },
-  tesla: { src: tesla, alt: 'White Tesla Model S detailed in a home garage', kind: 'exterior' },
+  tesla: { src: tesla, alt: 'White Tesla Model S detailed in a garage', kind: 'exterior' },
   gmcInterior: { src: gmcInterior, alt: 'Black GMC truck interior and door panel after cleaning', kind: 'interior' },
   bmwBlue: { src: bmwBlue, alt: 'Blue BMW X5 with a mirror-like hood reflection', kind: 'exterior' },
   hondaSeats: { src: hondaSeats, alt: 'Clean black leather front seats in a Honda', kind: 'interior' },

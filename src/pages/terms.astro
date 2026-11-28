@@ -3,7 +3,7 @@ import Legal from '../layouts/Legal.astro';
 import { biz, telHref } from '../data/business';
 const toc: [string, string][] = [
   ['t1', 'About these terms'], ['t2', 'Pricing'], ['t3', 'Booking'], ['t4', 'Payment'], ['t5', 'Cancellations'],
-  ['t6', 'Weather'], ['t7', 'Your service location'], ['t8', 'Vehicle condition'], ['t9', 'Existing damage and limits'],
+  ['t6', 'Weather'], ['t7', 'Mobile and drop-off'], ['t8', 'Vehicle condition'], ['t9', 'Existing damage and limits'],
   ['t10', 'Personal items'], ['t11', '48-hour fix promise'], ['t12', 'Damage claims'], ['t13', 'Refusing or stopping a job'],
   ['t14', 'Maintenance plans'], ['t15', 'Promotions and gift cards'], ['t16', 'Photos'], ['t17', 'Texts and email'],
   ['t18', 'Limitation of liability'], ['t19', 'General'],
@@ -24,7 +24,7 @@ const mail = `mailto:${biz.email}`;
     <ul>
       <li>No deposit. We save your card at booking and charge it only after you've walked through the finished car.</li>
       <li>Cancel or reschedule free with 24 hours' notice. Later than that, or a no-show, is a $40 fee.</li>
-      <li>You provide a driveway, garage or private spot we're allowed to use. Water and power are optional.</li>
+      <li>Mobile: you provide a driveway, garage or private spot we're allowed to use. Water and power are optional. Drop-off: you bring the car to our Garland garage on a weekend, between 8 am and 8 pm.</li>
       <li>Prices assume the condition in your photos. If the car is very different, we quote the difference before continuing, and you can decline.</li>
       <li>Missed something? Tell us within 48 hours and we'll come back and fix it free.</li>
       <li>Plans have a 3-month minimum, then you can cancel any time before your next billing date.</li>
@@ -40,7 +40,7 @@ const mail = `mailto:${biz.email}`;
   <section id="t2"><h2><span>2</span>Pricing</h2>
     <ul>
       <li><strong>Package prices.</strong> Package prices are set by vehicle size and assume the condition shown in your photos or described when booking. Add-ons are added on top and confirmed with you before we start.</li>
-      <li><strong>Travel.</strong> There's no travel fee within about 30 minutes' drive of Garland. For addresses farther out, we'll quote a travel fee before booking, or we may decline.</li>
+      <li><strong>Travel.</strong> Drop-off at our Garland garage has no travel fee. For mobile appointments, there's no travel fee within about 30 minutes' drive of Garland. For addresses farther out, we'll quote a travel fee before booking, or we may decline.</li>
       <li><strong>Minimum.</strong> Each visit has a ${biz.visitMinimum} minimum.</li>
       <li><strong>Price changes.</strong> We may change our prices at any time. Price changes don't affect a booking we've already confirmed.</li>
     </ul>
@@ -75,8 +75,9 @@ const mail = `mailto:${biz.email}`;
     <p>Rain or freezing temperatures mean a free reschedule, our call or yours. If weather changes during a job, we may pause or finish the job on another day at no extra charge. Sealants need dry conditions to set, so we won't apply them in conditions that would waste your money.</p>
   </section>
 
-  <section id="t7"><h2><span>7</span>Your service location</h2>
-    <p>For us to do the job, you agree to provide:</p>
+  <section id="t7"><h2><span>7</span>Mobile and drop-off service</h2>
+    <h3>Mobile appointments</h3>
+    <p>For us to do the job at your location, you agree to provide:</p>
     <ul>
       <li>A driveway, garage (with room to walk around the vehicle) or private parking spot we're allowed to use. We never work on a public street or sidewalk.</li>
       <li>HOA, landlord or apartment approval if your community requires it. You're responsible for any fines or penalties for work they don't permit.</li>
@@ -84,6 +85,14 @@ const mail = `mailto:${biz.email}`;
     </ul>
     <p>Our rinseless method works without water or power. If an outdoor tap and outlet are handy, we may use them. We may switch the vehicle to accessory mode to operate windows, seats or lights, but we won't drive it. If it needs to be moved, you move it.</p>
     <p>We keep wash water off streets and out of storm drains, and we leave the work area as clean as we found it.</p>
+    <h3>Drop-off appointments</h3>
+    <ul>
+      <li>Drop-off is at our garage in Garland on Saturdays and Sundays, between 8 am and 8 pm, at the time we confirm with you. We send the drop-off address by text when we confirm your booking. Please don't share or post it.</li>
+      <li>It's drop-off only. We'll text you when the vehicle is ready. Please pick it up at the time we agree.</li>
+      <li>You leave the keys with us for the appointment. We may move the vehicle short distances on our property, such as into and out of the garage. We won't drive it on public roads.</li>
+      <li>Prices and packages are the same as mobile, with no travel fee. The ${biz.visitMinimum} minimum still applies.</li>
+      <li>A no-show for a drop-off appointment is treated like any other no-show under Section 5.</li>
+    </ul>
   </section>
 
   <section id="t8"><h2><span>8</span>Vehicle condition and price changes</h2>

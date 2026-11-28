@@ -14,7 +14,7 @@ const groups = [
   },
   {
     h: 'On the day',
-    items: [faqs.home, faqs.water, faqs.where, faqs.hours, faqs.rain],
+    items: [faqs.where, faqs.dropOff, faqs.garage, faqs.home, faqs.water, faqs.hours, faqs.rain],
   },
   {
     h: 'Services and results',
@@ -37,7 +37,7 @@ const all = groups.flatMap((g) => g.items);
 ---
 <Base
   title="Mobile Car Detailing FAQ | Start Fresh Auto Detailing"
-  description="Answers about booking, payment, water and power, weather, stains, sealant vs ceramic coating, monthly plans and our 48-hour fix promise."
+  description="Answers about booking, payment, mobile vs drop-off, water and power, weather, stains, sealant vs ceramic coating, monthly plans and our 48-hour fix promise."
   crumbs={crumbs}
   schema={[faqSchema(all)]}
 >

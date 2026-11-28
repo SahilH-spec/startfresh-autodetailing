@@ -1,0 +1,20 @@
+---
+// "Two ways to get it done": mobile vs drop-off. Used on the home, services and pricing pages.
+import Icon from './Icon.astro';
+import { biz } from '../data/business';
+---
+<div class="ways">
+  <a class="way" href="/mobile-detailing/">
+    <div class="ic"><Icon name="pin" size={22} /></div>
+    <h3>Mobile: we come to you</h3>
+    <p>In your driveway, garage or a private spot within about 30 minutes of Garland. Water and power optional. You only need to be there at the start and end.</p>
+    <span class="go">How mobile works →</span>
+  </a>
+  <a class="way" href="/drop-off/">
+    <div class="ic"><Icon name="clock" size={22} /></div>
+    <h3>Drop-off: at our Garland garage</h3>
+    <p>Weekends, 8 am to 8 pm. Leave your car and keys, and pick it up when we text you. No driveway needed, no travel fee. We text the address when we confirm your booking.</p>
+    <span class="go">How drop-off works →</span>
+  </a>
+</div>
+<p class="tbl-note">Same packages and same prices either way.</p>
