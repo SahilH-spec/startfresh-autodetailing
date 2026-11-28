@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import BookBtn from '../components/BookBtn.astro';
 import PackageGrid from '../components/PackageGrid.astro';
 import CtaBand from '../components/CtaBand.astro';
+import TwoWays from '../components/TwoWays.astro';
 import { Image } from 'astro:assets';
 import { smsHref, savingsRange } from '../data/business';
 import { photos } from '../data/photos';
@@ -16,12 +17,12 @@ const more = [
 ];
 ---
 <Base
-  title="Mobile Car Detailing Services in Garland TX | Start Fresh"
-  description="Full Detail, Interior Detail and Exterior + Clay + Sealant, done in your driveway in Garland, Richardson, Plano and nearby. Monthly plans from $95. No deposit."
+  title="Car Detailing Services in Garland TX | Start Fresh"
+  description="Full Detail, Interior Detail and Exterior + Clay + Sealant, in your driveway or at our Garland garage. Monthly plans from $95. No deposit."
   crumbs={crumbs}
 >
-  <PageHero kicker="Services" title="Mobile detailing services" crumbs={crumbs}>
-    <p>Three detailing packages and a monthly plan, all done at your home or workplace. The Full Detail combines the other two for {savingsRange} less.</p>
+  <PageHero kicker="Services" title="Detailing services" crumbs={crumbs}>
+    <p>Three detailing packages and a monthly plan, done at your home or workplace, or at our garage in Garland. The Full Detail combines the other two for {savingsRange} less.</p>
     <div class="btns"><BookBtn /><a class="btn light" href={smsHref}>Text us a photo</a></div>
   </PageHero>
 
@@ -29,6 +30,13 @@ const more = [
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">Detailing packages</span><h2>Choose a package</h2><p>Starting prices are for a sedan or coupe. <a href="/pricing/">See every vehicle size</a>.</p></div>
       <PackageGrid />
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Your place or ours</span><h2>Mobile or drop-off</h2></div>
+      <TwoWays />
     </div>
   </section>
 

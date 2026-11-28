@@ -14,6 +14,9 @@ export const biz = {
   hours: 'Saturday and Sunday, first appointments around 8–9 am',
   hoursShort: 'Sat & Sun from about 8 am',
   visitMinimum: 100,
+  // Drop-off at our home garage in Garland. The street address is texted after booking, never published.
+  dropOffWindow: '8 am to 8 pm',
+  dropOffWhere: 'our garage in Garland',
   // Tracking IDs carried over from the previous site
   gtmId: 'GTM-KSDKJ56F',
   adsId: 'AW-18594382150',
@@ -155,6 +158,21 @@ export const areas = {
   schema: ['Garland, TX', 'Richardson, TX', 'Plano, TX', 'Rowlett, TX', 'Sachse, TX', 'Wylie, TX', 'Mesquite, TX', 'Dallas, TX'],
 };
 
+export const dropOff = {
+  steps: [
+    { h: 'Book and choose drop-off', p: 'Book online or by text, the same way as a mobile appointment. Same packages, same prices.' },
+    { h: 'Get the address by text', p: 'We text you the garage address and your drop-off time once you’ve booked. We keep it off the website because it’s our home.' },
+    { h: 'Drop off your keys', p: 'Drop-off times run from 8 am to 8 pm. We walk around the car with you and photograph it, then you’re free to go. There’s no waiting area.' },
+    { h: 'Pick up, check it, then pay', p: 'We text you when it’s ready. You walk through the finished car with us before your card is charged.' },
+  ],
+  why: [
+    'No driveway needed: great for apartments, condos and HOAs that don’t allow car care',
+    'Done in a garage, out of the sun and wind',
+    'Same prices and the same packages as mobile',
+    'No travel fee, wherever you’re coming from',
+  ],
+};
+
 export const onSiteNeeds = [
   "A driveway, garage or private parking spot we're allowed to use (we never work on a street or sidewalk)",
   'HOA or apartment approval, if your community requires it',
@@ -181,17 +199,19 @@ export type Faq = { q: string; a: string };
 export const faqs: Record<string, Faq> = {
   often: { q: 'How often should I get a detail?', a: 'A Full Detail every 3–4 months keeps most cars in good shape. A monthly plan keeps it close to just-detailed all the time and costs less than repeat Full Details.' },
   water: { q: 'Do you need my water or power?', a: 'No. Our rinseless wash works without either. If a tap and outlet are handy, we may use them.' },
-  home: { q: 'Do I need to be home?', a: 'Only at the start and the end, so we can walk around the car with you and you can check it before paying. The vehicle needs to be unlocked or keys available.' },
+  home: { q: 'Do I need to be home?', a: 'For mobile appointments, only at the start and the end, so we can walk around the car with you and you can check it before paying. The vehicle needs to be unlocked or keys available. Prefer not to be home at all? Drop the car off at our Garland garage instead.' },
   stains: { q: 'Can you get every stain and smell out?', a: "We remove most everyday stains and odors as part of the Interior Detail. Some set-in stains or smoke odors can't be fully removed, and we'll tell you before we start." },
   ceramic: { q: 'Is the sealant the same as a ceramic coating?', a: "No. Our spray sealant adds shine and about 2–3 months of protection. We don't offer ceramic coatings or paint correction yet." },
   rain: { q: 'What if it rains after my detail?', a: 'The sealant helps water bead off and keeps dirt from sticking. If it rains on the day of your appointment, we reschedule for free.' },
   happy: { q: "What if I'm not happy?", a: "Tell us within 48 hours and we'll come back and fix it at no charge." },
-  book: { q: 'How do I book?', a: 'Book online in about a minute, or text us your ZIP, vehicle and 2–3 photos. We reply within minutes during the day.' },
+  book: { q: 'How do I book?', a: 'Book online in about a minute, or text us your ZIP, vehicle and 2–3 photos. Tell us whether you want mobile or drop-off at our Garland garage. We reply within minutes during the day.' },
   deposit: { q: 'Do I pay anything up front?', a: "No deposit. We save your card when you book and charge it only after you've walked through the finished car. Pay by card, Apple Pay, Google Pay or cash." },
   cancel: { q: "What's your cancellation policy?", a: 'Free with 24+ hours’ notice. Less than 24 hours, or a no-show, is a $40 fee charged to the saved card. Weather reschedules are always free.' },
   minimum: { q: 'Is there a minimum?', a: 'Yes, $100 for any single visit. Every package we offer is above that, so it only matters if you add a small extra on its own.' },
-  where: { q: 'Where do you work?', a: "In your driveway, garage or a private parking spot you're allowed to use, within about 30 minutes of Garland. We never work on a street or sidewalk, and we keep wash water out of storm drains." },
-  hours: { q: 'When are you available?', a: 'Saturdays and Sundays, with first appointments around 8–9 am. Weekday times are coming later. Open slots show on the booking page.' },
+  where: { q: 'Where do you work?', a: "Two options. Mobile: in your driveway, garage or a private parking spot you're allowed to use, within about 30 minutes of Garland (never on a street or sidewalk). Drop-off: at our garage in Garland, between 8 am and 8 pm." },
+  hours: { q: 'When are you available?', a: 'Mobile appointments are on Saturdays and Sundays, with first appointments around 8–9 am. Drop-off at our Garland garage runs from 8 am to 8 pm. Open slots show on the booking page.' },
+  dropOff: { q: 'Can I drop my car off instead?', a: 'Yes. You can drop off at our garage in Garland between 8 am and 8 pm. Same packages, same prices, no travel fee. We text you the address after you book, and text again when the car is ready.' },
+  garage: { q: 'Where is your garage?', a: 'In Garland. It’s our home garage, so we text the address after you book instead of listing it online. It’s drop-off only, with no waiting area.' },
   plan: { q: 'Why do plans start with a Full Detail?', a: 'The plan visit is a lighter clean designed to keep a clean car clean. Starting with a Full Detail resets the car so every plan visit takes 60–90 minutes instead of three hours.' },
   twoCars: { q: 'Can I book more than one car?', a: 'Yes. A second vehicle at the same address on the same day is 10% off. The lower-priced vehicle gets the discount.' },
   petHair: { q: 'How much is pet hair removal?', a: 'It goes on top of the package: +$40 light, $60 moderate or $80 heavy. Send a photo and we will confirm which before your appointment.' },

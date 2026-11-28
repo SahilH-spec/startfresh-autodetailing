@@ -27,6 +27,7 @@ const nav = [
   { href: '/services/', label: 'Services' },
   { href: '/pricing/', label: 'Pricing' },
   { href: '/maintenance-plans/', label: 'Monthly Plans' },
+  { href: '/drop-off/', label: 'Drop-off' },
   { href: '/gallery/', label: 'Our Work' },
   { href: '/service-areas/', label: 'Service Area' },
   { href: '/faq/', label: 'FAQ' },
@@ -39,7 +40,7 @@ const business = {
   '@type': 'AutoWash',
   '@id': `${biz.url}/#business`,
   name: biz.name,
-  description: 'Mobile auto detailing at your home or office in Garland, Richardson, Plano and nearby northeast Dallas suburbs.',
+  description: 'Mobile auto detailing at your home or office, or drop-off detailing at our garage in Garland, serving Richardson, Plano and nearby northeast Dallas suburbs.',
   url: `${biz.url}/`,
   logo: `${biz.url}/logo.png`,
   image: `${biz.url}/logo.png`,
@@ -142,11 +143,12 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
       <div class="fgrid">
         <div>
           <a class="flogo" href="/"><Image src={logo} alt={biz.name} height={88} loading="lazy" /></a>
-          <p>Mobile auto detailing in your driveway in Garland, Richardson, Plano and nearby. Owner-operated and insured.</p>
+          <p>Mobile detailing in your driveway, or drop-off at our Garland garage. Serving Garland, Richardson, Plano and nearby. Owner-operated and insured.</p>
           <p class="contact">
             <span>Call or text <a href={telHref}>{biz.phone}</a></span>
             <a href={`mailto:${biz.email}`}>{biz.email}</a>
-            <span>{biz.hoursShort}</span>
+            <span>Mobile: {biz.hoursShort}</span>
+            <span>Drop-off: {biz.dropOffWindow}</span>
           </p>
         </div>
         <div><h3>Services</h3><ul>
@@ -155,6 +157,7 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
           <li><a href="/exterior-detailing/">Exterior + Clay + Sealant</a></li>
           <li><a href="/maintenance-plans/">Monthly Plans</a></li>
           <li><a href="/mobile-detailing/">How mobile works</a></li>
+          <li><a href="/drop-off/">Drop-off detailing</a></li>
         </ul></div>
         <div><h3>Company</h3><ul>
           <li><a href="/pricing/">Pricing</a></li>
