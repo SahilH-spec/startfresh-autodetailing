@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import type { Photo } from '../data/photos';
+interface Props { photo: Photo; widths?: number[]; sizes?: string; eager?: boolean; caption?: string }
+const { photo, widths = [320, 480, 640, 800], sizes = '(max-width: 760px) 100vw, 360px', eager = false, caption } = Astro.props;
+const w = widths.filter((x) => x <= photo.src.width);
+---
+<figure>
+  <Image src={photo.src} alt={photo.alt} widths={w.length ? w : [photo.src.width]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+  {photo.tags && <><span class="g-tag l" aria-hidden="true">Before</span><span class="g-tag r" aria-hidden="true">After</span></>}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

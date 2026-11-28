@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+const items = [
+  { icon: 'clock', h: 'On time, every time', p: "You get an arrival window and a text when we're on the way. If anything changes, you hear it from us first." },
+  { icon: 'receipt', h: 'Honest pricing', p: "Prices are on this site. If the car is very different from your photos, we quote the difference before we continue, and you can say no." },
+  { icon: 'card', h: 'No deposit', p: "We save your card at booking and charge it only after you've walked through the finished car." },
+  { icon: 'redo', h: '48-hour fix promise', p: "Notice a spot we missed? Tell us within 48 hours and we'll come back and fix it free." },
+  { icon: 'drop', h: 'Respect for your property', p: 'Water-saving rinseless method, nothing into the street or storm drain, and your driveway left as clean as we found it.' },
+  { icon: 'shield', h: 'Insured and accountable', p: 'We photograph the car before we start, and any damage claim goes through our insurance.' },
+] as const;
+---
+<div class="feats">
+  {items.map((f) => (
+    <div class="feat-i"><div class="ic"><Icon name={f.icon} size={22} /></div><div><h3>{f.h}</h3><p>{f.p}</p></div></div>
+  ))}
+</div>

@@ -1,0 +1,40 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import CheckList from '../components/CheckList.astro';
+import { pkg, interiorIncludes, exteriorIncludes, faqs, savingsRange, fullSavings } from '../data/business';
+import { photos } from '../data/photos';
+
+const p = pkg('full');
+const items = [
+  { q: 'How long does a Full Detail take?', a: `About ${p.time} on site for most vehicles. Larger SUVs, minivans and heavily soiled cars take toward the longer end.` },
+  { q: 'How much do I save compared with booking separately?', a: `The Full Detail costs ${savingsRange} less than booking the Interior Detail and Exterior + Clay + Sealant on their own, depending on vehicle size.` },
+  faqs.often,
+  faqs.ceramic,
+  faqs.home,
+  faqs.petHair,
+];
+---
+<ServicePage
+  p={p}
+  title="Full Car Detail in Garland & Richardson | Start Fresh"
+  description="Mobile Full Detail at your home: interior deep clean plus hand wash, iron and clay decontamination and spray sealant. From $229, about 3.5–4 hours. No deposit."
+  h1="Full Detail, inside and out"
+  intro={`Our most popular package: the complete Interior Detail and the Exterior + Clay + Sealant in one visit, in your driveway. It costs ${savingsRange} less than booking the two separately.`}
+  answer={`A Full Detail from Start Fresh starts at $${p.prices[0]} for a sedan or coupe and $${p.prices[3]} for a minivan or 3-row SUV. It takes about ${p.time}, includes a deep interior clean, a hand wash with iron and clay decontamination, and a spray sealant that protects for about 2–3 months.`}
+  photo={photos.audiHoodBA}
+  photos={[photos.buickInterior, photos.bmwBlue]}
+  faqItems={items}
+>
+  <Fragment slot="includes">
+    <p>Everything in both packages below, done in one visit. Savings by size: sedan ${fullSavings[0]}, mid SUV ${fullSavings[1]}, large SUV or truck ${fullSavings[2]}, minivan ${fullSavings[3]}.</p>
+    <h3>Inside</h3>
+    <CheckList items={interiorIncludes} />
+    <h3>Outside</h3>
+    <CheckList items={exteriorIncludes} />
+  </Fragment>
+  <h2>Who it's for</h2>
+  <p>{p.bestFor}</p>
+  <p>If you plan to keep the car looking this way, the Full Detail is also the first visit of a <a href="/maintenance-plans/">monthly maintenance plan</a>. Join on the same day and your first month is 10% off.</p>
+  <h2>What it isn't</h2>
+  <p>The spray sealant adds gloss and about 2–3 months of protection. It isn't a ceramic coating, and we don't do paint correction (machine polishing to remove swirls and scratches) yet. The clay step removes bonded grime so paint feels smooth, but scratches that you can catch with a fingernail will still be there.</p>
+</ServicePage>

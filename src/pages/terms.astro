@@ -1,0 +1,159 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { biz, telHref } from '../data/business';
+const toc: [string, string][] = [
+  ['t1', 'About these terms'], ['t2', 'Pricing'], ['t3', 'Booking'], ['t4', 'Payment'], ['t5', 'Cancellations'],
+  ['t6', 'Weather'], ['t7', 'Your service location'], ['t8', 'Vehicle condition'], ['t9', 'Existing damage and limits'],
+  ['t10', 'Personal items'], ['t11', '48-hour fix promise'], ['t12', 'Damage claims'], ['t13', 'Refusing or stopping a job'],
+  ['t14', 'Maintenance plans'], ['t15', 'Promotions and gift cards'], ['t16', 'Photos'], ['t17', 'Texts and email'],
+  ['t18', 'Limitation of liability'], ['t19', 'General'],
+];
+const mail = `mailto:${biz.email}`;
+---
+<Legal
+  title="Terms & Conditions | Start Fresh Auto Detailing"
+  description="The terms that apply when you book a detail or maintenance plan with Start Fresh Auto Detailing."
+  h1="Terms & Conditions"
+  intro="The agreement between you and Start Fresh Auto Detailing when you book a detail or join a maintenance plan."
+  path="/terms/"
+  toc={toc}
+  updated="November 28, 2026"
+>
+  <div class="summary">
+    <h2>The short version</h2>
+    <ul>
+      <li>No deposit. We save your card at booking and charge it only after you've walked through the finished car.</li>
+      <li>Cancel or reschedule free with 24 hours' notice. Later than that, or a no-show, is a $40 fee.</li>
+      <li>You provide a driveway, garage or private spot we're allowed to use. Water and power are optional.</li>
+      <li>Prices assume the condition in your photos. If the car is very different, we quote the difference before continuing, and you can decline.</li>
+      <li>Missed something? Tell us within 48 hours and we'll come back and fix it free.</li>
+      <li>Plans have a 3-month minimum, then you can cancel any time before your next billing date.</li>
+    </ul>
+    <p style="margin:12px 0 0;font-size:14.5px">This summary is for convenience. The full terms below are what apply.</p>
+  </div>
+
+  <section id="t1"><h2><span>1</span>About these terms</h2>
+    <p>These Terms &amp; Conditions ("Terms") apply to every booking and service provided by Start Fresh Auto Detailing ("Start Fresh," "we," "us" or "our"), a mobile auto detailing business based in Garland, Texas, and to your use of startfreshauto.com.</p>
+    <p>When you book online, confirm a booking with us by text, or let us start work on your vehicle, you agree to these Terms. If you book for a vehicle you don't own, you confirm that the owner has authorized the service. You must be at least 18 years old to book.</p>
+  </section>
+
+  <section id="t2"><h2><span>2</span>Pricing</h2>
+    <ul>
+      <li><strong>Package prices.</strong> Package prices are set by vehicle size and assume the condition shown in your photos or described when booking. Add-ons are added on top and confirmed with you before we start.</li>
+      <li><strong>Travel.</strong> There's no travel fee within about 30 minutes' drive of Garland. For addresses farther out, we'll quote a travel fee before booking, or we may decline.</li>
+      <li><strong>Minimum.</strong> Each visit has a ${biz.visitMinimum} minimum.</li>
+      <li><strong>Price changes.</strong> We may change our prices at any time. Price changes don't affect a booking we've already confirmed.</li>
+    </ul>
+  </section>
+
+  <section id="t3"><h2><span>3</span>Booking</h2>
+    <p>Booking online through our scheduling system (Square) or confirming a time with us by text reserves your appointment. We may decline any request, for example if the address is outside our service area or the vehicle needs work we don't offer.</p>
+    <p>Appointment times are start times. We'll text you when we're on the way. Traffic and earlier jobs can occasionally shift arrival; if we're running more than 15 minutes late, we'll let you know.</p>
+  </section>
+
+  <section id="t4"><h2><span>4</span>Payment</h2>
+    <ul>
+      <li><strong>No deposit.</strong> We don't charge anything when you book.</li>
+      <li><strong>Card on file.</strong> When you book, you save a card through our payment processor and authorize us to charge it for (a) the final service price when the job is complete, (b) any changes you approve on the day, (c) late-cancellation or no-show fees under Section 5, and (d) maintenance plan charges under Section 14.</li>
+      <li><strong>When you're charged.</strong> Payment is due on completion, after we walk through the finished car with you. You can pay with your saved card, another card, Apple Pay, Google Pay or cash.</li>
+      <li><strong>Declined payments.</strong> If your card is declined, payment is due within 3 days by another method we accept. We may pause plan visits or decline future bookings until any balance is paid.</li>
+      <li><strong>Card security.</strong> Card details are handled by our payment processor. We never see or store your full card number.</li>
+    </ul>
+  </section>
+
+  <section id="t5"><h2><span>5</span>Cancellations, rescheduling and no-shows</h2>
+    <ul>
+      <li><strong>24 hours or more:</strong> cancel or reschedule for free.</li>
+      <li><strong>Less than 24 hours:</strong> a $40 late-cancellation fee is charged to your saved card.</li>
+      <li><strong>No-show:</strong> if we arrive and can't reach you, can't access the vehicle, or can't do the work because a requirement in Section 7 isn't met (for example, there's no permitted place to work, or an HOA or property manager asks us to leave), a $40 no-show fee is charged to your saved card.</li>
+      <li><strong>Weather:</strong> weather reschedules are always free (Section 6).</li>
+      <li><strong>If we cancel:</strong> if we need to cancel for a reason other than weather, we'll tell you as early as we can and offer the next available time. You won't be charged anything.</li>
+    </ul>
+  </section>
+
+  <section id="t6"><h2><span>6</span>Weather</h2>
+    <p>Rain or freezing temperatures mean a free reschedule, our call or yours. If weather changes during a job, we may pause or finish the job on another day at no extra charge. Sealants need dry conditions to set, so we won't apply them in conditions that would waste your money.</p>
+  </section>
+
+  <section id="t7"><h2><span>7</span>Your service location</h2>
+    <p>For us to do the job, you agree to provide:</p>
+    <ul>
+      <li>A driveway, garage (with room to walk around the vehicle) or private parking spot we're allowed to use. We never work on a public street or sidewalk.</li>
+      <li>HOA, landlord or apartment approval if your community requires it. You're responsible for any fines or penalties for work they don't permit.</li>
+      <li>Access to the vehicle: unlocked, or with keys available, at the start of the appointment.</li>
+    </ul>
+    <p>Our rinseless method works without water or power. If an outdoor tap and outlet are handy, we may use them. We may switch the vehicle to accessory mode to operate windows, seats or lights, but we won't drive it. If it needs to be moved, you move it.</p>
+    <p>We keep wash water off streets and out of storm drains, and we leave the work area as clean as we found it.</p>
+  </section>
+
+  <section id="t8"><h2><span>8</span>Vehicle condition and price changes</h2>
+    <p>Your price assumes the condition in your photos or as described when booking. If the vehicle is very different (for example, much dirtier, or with more pet hair), we'll show you and quote the difference before continuing. You can approve the new price, choose a smaller service, or decline. If you decline and we can't do the booked service at the confirmed price, no fee applies.</p>
+  </section>
+
+  <section id="t9"><h2><span>9</span>Existing damage and limits of cleaning</h2>
+    <p>We photograph the vehicle before starting. We're not responsible for existing conditions, including scratches, chips, dents, loose or broken trim, failing or thin paint and clear coat, aftermarket parts and wraps, worn or torn upholstery, cracked dashboards, or electrical and mechanical problems.</p>
+    <p>Some stains, odors, scratches and water spots can't be fully removed by cleaning. We'll tell you before we start if we expect that. A service is complete when we've performed the work described for your package, even if a stain or mark remains.</p>
+  </section>
+
+  <section id="t10"><h2><span>10</span>Personal items</h2>
+    <p>Please remove valuables, cash, documents and personal belongings before your appointment. Anything we find is bagged and left in the vehicle. We're not responsible for loss of or damage to items left in the vehicle, or for small loose items picked up during vacuuming.</p>
+  </section>
+
+  <section id="t11"><h2><span>11</span>48-hour fix promise</h2>
+    <p>If we missed something that was part of your service, tell us within 48 hours of completion, ideally with a photo, and we'll come back and fix it at no charge at a time that works for both of us. This promise covers the work in your package. It doesn't cover new dirt, spills or conditions that arise after we leave, or the limits described in Section 9. Re-doing the work is our remedy for missed items; we don't offer cash refunds for completed services.</p>
+  </section>
+
+  <section id="t12"><h2><span>12</span>Damage claims</h2>
+    <p>If you believe we damaged your vehicle or property, tell us within 24 hours of the service, with photos, by emailing <a href={mail}>{biz.email}</a> or replying to our texts. Please let us inspect the damage before any repair is made. Claims go through our insurance. We compare against our before photos to review every claim fairly.</p>
+  </section>
+
+  <section id="t13"><h2><span>13</span>Refusing or stopping a job</h2>
+    <p>We may decline a booking or stop a job at any time for safety reasons, including biohazards (such as vomit, mold, bodily fluids or needles), pests, unsafe working conditions or severe weather, or for abusive or threatening behavior. Biohazard cleanup is quoted case by case, and we may decline it. If we stop for a reason within your control, you'll be charged for work completed. Otherwise, you won't be charged for work not done.</p>
+  </section>
+
+  <section id="t14"><h2><span>14</span>Maintenance plans</h2>
+    <ul>
+      <li><strong>Starting a plan.</strong> Plans begin with a Full Detail at the regular price, unless you've had one with us recently. Joining on the same day as your Full Detail saves 10% on your first month.</li>
+      <li><strong>Billing.</strong> Plan fees are billed automatically on the 1st of each month to your card on file.</li>
+      <li><strong>Minimum term and cancelling.</strong> Plans have a 3-month minimum, then continue month to month. After the minimum, cancel any time before your next billing date; cancellation takes effect at the end of the paid month.</li>
+      <li><strong>Visits.</strong> Your next visit is always on the calendar, and plan members get first pick of weekend slots. Skipped visits aren't refunded or carried over.</li>
+      <li><strong>Catch-up fee.</strong> If it's been more than 5 weeks since your last visit, a $40 catch-up fee covers the extra work.</li>
+      <li><strong>Upgrades and extras.</strong> Any visit can be upgraded to a clay and sealant refresh for $50. Add-ons such as pet hair are charged when performed.</li>
+      <li><strong>Service area.</strong> Outside our 30-minute area, plans are +$20 a month for one visit or +$40 for two. If you move outside our service area, you can cancel without completing the minimum term.</li>
+      <li><strong>Plan prices.</strong> We'll give you at least 30 days' notice of any change to your plan price.</li>
+    </ul>
+  </section>
+
+  <section id="t15"><h2><span>15</span>Promotions, referrals and gift cards</h2>
+    <ul>
+      <li><strong>Founding customer:</strong> $25 off your first Full Detail, booked by December 31, 2026. One per customer.</li>
+      <li><strong>Same-day plan sign-up:</strong> 10% off your first month when you join on the day of your Full Detail.</li>
+      <li><strong>Second vehicle:</strong> 10% off the second vehicle serviced at the same address on the same day. The lower-priced vehicle gets the discount.</li>
+      <li><strong>Referrals:</strong> your friend gets $25 off their first detail, and you get $25 off your next one after their job is done.</li>
+      <li><strong>Gift cards:</strong> digital gift cards are sent by text or email, have no expiration date and can't be redeemed for cash.</li>
+    </ul>
+    <p>Discounts don't stack on the same service, except referral credit, which can be used with any offer. Promotions have no cash value, can't be applied to past services, and may end or change at any time without affecting bookings already confirmed.</p>
+  </section>
+
+  <section id="t16"><h2><span>16</span>Photos</h2>
+    <p>We take before, during and after photos of your vehicle to document its condition and our work. We may share before-and-after photos in our marketing, with license plates and people's faces removed or hidden, unless you opt out. Tell us at any time and we won't use your photos in marketing. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  </section>
+
+  <section id="t17"><h2><span>17</span>Text messages and email</h2>
+    <p>When you book with us or text us, you'll get booking texts from us, such as confirmations, reminders, "on the way" notices, receipts and follow-ups about your service. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Agreeing to texts is not a condition of purchase. Details are in our <a href="/privacy/#p5">Privacy Policy</a>.</p>
+  </section>
+
+  <section id="t18"><h2><span>18</span>Limitation of liability</h2>
+    <p>To the fullest extent the law allows, except for physical damage we cause that is covered under Section 12, our total liability for any claim related to a service is limited to the amount you paid for that service. We're not liable for indirect, incidental or consequential losses, such as loss of use of the vehicle, rental costs or lost time or income. Nothing in these Terms limits any rights you have that can't be limited under Texas law.</p>
+  </section>
+
+  <section id="t19"><h2><span>19</span>General</h2>
+    <ul>
+      <li><strong>Changes.</strong> We may update these Terms. The version posted on this page when you book applies to that booking. For plans, changes take effect at your next billing date after we post them.</li>
+      <li><strong>Governing law.</strong> These Terms are governed by the laws of the State of Texas. Any dispute will be handled in the courts of Dallas County, Texas, including justice (small claims) court where eligible.</li>
+      <li><strong>Talk to us first.</strong> If something goes wrong, please contact us and give us a chance to fix it before disputing a charge with your bank. Most issues are solved with one conversation.</li>
+      <li><strong>Severability.</strong> If any part of these Terms is found unenforceable, the rest still applies.</li>
+      <li><strong>Contact.</strong> Start Fresh Auto Detailing, Garland, Texas · <a href={telHref}>{biz.phone}</a> · <a href={mail}>{biz.email}</a></li>
+    </ul>
+  </section>
+</Legal>

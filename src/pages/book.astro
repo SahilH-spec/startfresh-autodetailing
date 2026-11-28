@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import FaqList from '../components/FaqList.astro';
+import { biz, smsHref, telHref, sizes, faqs } from '../data/business';
+import { serviceZips } from '../data/zips';
+
+const crumbs = [{ name: 'Book', href: '/book/' }];
+const faqItems = [faqs.deposit, faqs.cancel, faqs.hours, faqs.minimum];
+---
+<Base
+  title="Book a Mobile Car Detail | Start Fresh Auto Detailing"
+  description="Book your mobile car detail online in about a minute, or text your ZIP, vehicle and photos for a quote. No deposit, pay after the final walkthrough."
+  crumbs={crumbs}
+>
+  <PageHero kicker="Book" title="Book your detail" crumbs={crumbs}>
+    <p>Two ways to book: pick a time online, or text us your ZIP, vehicle and 2–3 photos and we'll reply within minutes during the day. No deposit either way.</p>
+  </PageHero>
+
+  <section class="sec" id="online">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Option 1</span>
+        <h2>Book online</h2>
+        <p>Choose a package, your vehicle size and an open weekend slot. Your card is saved but only charged after you've walked through the finished car.</p>
+      </div>
+      <div class="book-box">
+        <div class="book-embed">
+          <script is:inline src={biz.squareWidget}></script>
+          <noscript><div class="book-fallback"><p>Booking needs JavaScript to show here.</p><BookBtn /></div></noscript>
+        </div>
+        <div class="book-alt">
+          <span>Booking not loading? <a href={biz.bookUrl} target="_blank" rel="noopener">Open it in a new tab</a></span>
+          <span>Questions first? Call or text <a href={telHref}>{biz.phone}</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white" id="text">
+    <div class="wrap split top-align">
+      <div>
+        <span class="eyebrow">Option 2</span>
+        <h2 class="h2">Text us for a quote</h2>
+        <p class="lede">Fill this in and tap the button. It opens a text to {biz.phone} with your details filled in. Attach 2–3 photos of the car (inside and out) and send.</p>
+        <p class="muted" style="font-size:14.5px">Photos let us confirm your price before the day, including any add-ons like pet hair. We reply within minutes during the day.</p>
+      </div>
+      <div class="panel">
+        <form class="qform" id="qform" novalidate>
+          <div class="row">
+            <label>ZIP code
+              <input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required />
+            </label>
+            <label>Vehicle size
+              <select name="size" required>
+                {sizes.map((s) => <option>{s}</option>)}
+              </select>
+            </label>
+          </div>
+          <p class="zipmsg" id="zipmsg" aria-live="polite"></p>
+          <label>Year, make and model
+            <input name="vehicle" placeholder="e.g. 2021 Honda CR-V" autocomplete="off" required />
+          </label>
+          <label>Service
+            <select name="service">
+              <option>Full Detail</option>
+              <option>Interior Detail</option>
+              <option>Exterior + Clay + Sealant</option>
+              <option>Monthly plan (starts with a Full Detail)</option>
+              <option>Not sure, help me choose</option>
+            </select>
+          </label>
+          <div class="row">
+            <label>Pet hair?
+              <select name="pets"><option>None</option><option>Light</option><option>Moderate</option><option>Heavy</option></select>
+            </label>
+            <label>Preferred day
+              <select name="day"><option>This weekend</option><option>Next weekend</option><option>Flexible</option></select>
+            </label>
+          </div>
+          <label>Anything else? <span class="hint">(optional)</span>
+            <textarea name="notes" rows="2" placeholder="Stains, smells, gate code, HOA rules…"></textarea>
+          </label>
+          <button class="btn block" type="submit">Open text message</button>
+          <p class="tbl-note" id="qfallback" hidden>On a computer? Text this to <a href={smsHref}>{biz.phone}</a>: <span id="qtext"></span></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Before you book</span><h2>Good to know</h2></div>
+      <FaqList items={faqItems} />
+      <p style="margin-top:14px"><a href="/pricing/">See all prices and policies →</a></p>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ zips: serviceZips, phone: biz.phoneE164, label: biz.adsCallLabel }}>
+    (function () {
+      var f = document.getElementById('qform'); if (!f) return;
+      var msg = document.getElementById('zipmsg');
+      var allowed = new Set(zips);
+      f.zip.addEventListener('input', function () {
+        var z = f.zip.value.replace(/\D/g, '').slice(0, 5); f.zip.value = z;
+        if (z.length < 5) { msg.textContent = ''; msg.className = 'zipmsg'; return; }
+        if (allowed.has(z)) { msg.textContent = 'Good news: you’re in our service area.'; msg.className = 'zipmsg ok'; }
+        else { msg.textContent = 'You may be outside our usual 30-minute area. Send it anyway and we’ll quote a travel fee if we can fit you in.'; msg.className = 'zipmsg warn'; }
+      });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!/^\d{5}$/.test(f.zip.value)) { f.zip.focus(); msg.textContent = 'Please enter a 5-digit ZIP code.'; msg.className = 'zipmsg warn'; return; }
+        if (!f.vehicle.value.trim()) { f.vehicle.focus(); return; }
+        var parts = [
+          'Hi Start Fresh! Quote request:',
+          'ZIP: ' + f.zip.value,
+          'Vehicle: ' + f.vehicle.value.trim() + ' (' + f.size.value + ')',
+          'Service: ' + f.service.value,
+          'Pet hair: ' + f.pets.value,
+          'When: ' + f.day.value
+        ];
+        if (f.notes.value.trim()) parts.push('Notes: ' + f.notes.value.trim());
+        parts.push('Photos attached.');
+        var body = parts.join('\n');
+        document.getElementById('qtext').textContent = body.replace(/\n/g, ' · ');
+        document.getElementById('qfallback').hidden = false;
+        window.dataLayer && dataLayer.push({ event: 'quote_form_submit', service: f.service.value, in_area: allowed.has(f.zip.value) });
+        if (typeof window.gtag === 'function') gtag('event', 'conversion', { send_to: label });
+        if (typeof window.fbq === 'function') fbq('track', 'Lead');
+        location.href = 'sms:' + phone + '?&body=' + encodeURIComponent(body);
+      });
+    })();
+  </script>
+</Base>

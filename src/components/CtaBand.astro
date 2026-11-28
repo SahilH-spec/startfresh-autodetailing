@@ -1,0 +1,17 @@
+---
+import BookBtn from './BookBtn.astro';
+import { biz, smsHref } from '../data/business';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Ready for a fresh start?',
+  text = `Book online in about a minute, or text ${biz.phone} with your ZIP, vehicle and 2–3 photos. No deposit, and you pay after you've seen the finished car.`,
+} = Astro.props;
+---
+<section class="sec">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>{title}</h2><p>{text}</p></div>
+      <div class="btns"><BookBtn /><a class="btn light" href={smsHref}>Text us</a></div>
+    </div>
+  </div>
+</section>

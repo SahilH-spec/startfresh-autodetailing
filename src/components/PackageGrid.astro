@@ -1,0 +1,35 @@
+---
+import PackageCard from './PackageCard.astro';
+import { pkg } from '../data/business';
+interface Props { showMore?: boolean }
+const { showMore = true } = Astro.props;
+const bullets = {
+  full: [
+    'Everything in the Interior Detail',
+    'Everything in the Exterior + Clay + Sealant',
+    'Iron and clay decontamination',
+    'Spray sealant, about 2–3 months of protection',
+    'Final walkthrough with you before payment',
+  ],
+  interior: [
+    'Floor mats removed, cleaned and dried',
+    'Full vacuum, seats to trunk',
+    'Vents and seams blown out',
+    'Dash, console, doors and cup holders steam cleaned',
+    'Seats and carpets spot cleaned',
+    'Interior glass and door jambs',
+  ],
+  exterior: [
+    'Wheels, tires and wheel wells cleaned',
+    'Water-saving rinseless or foam hand wash',
+    'Iron and clay decontamination',
+    'Spray sealant, about 2–3 months of protection',
+    'Exterior glass and tire dressing',
+  ],
+};
+---
+<div class="pkgs">
+  <PackageCard p={pkg('full')} featured bullets={bullets.full} showMore={showMore} />
+  <PackageCard p={pkg('interior')} bullets={bullets.interior} showMore={showMore} />
+  <PackageCard p={pkg('exterior')} bullets={bullets.exterior} showMore={showMore} />
+</div>

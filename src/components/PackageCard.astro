@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import BookBtn from './BookBtn.astro';
+import type { Pkg } from '../data/business';
+import { fullSavings } from '../data/business';
+interface Props { p: Pkg; featured?: boolean; bullets: string[]; showMore?: boolean }
+const { p, featured = false, bullets, showMore = true } = Astro.props;
+---
+<div class:list={['pkg', { feat: featured }]}>
+  {featured && <span class="flag">Most popular</span>}
+  <h3>{p.name}</h3>
+  <div class="for">{p.tagline}</div>
+  <div class="price"><div class="from"><small>from </small>${p.prices[0]}</div><span class="time">· {p.time} on site</span></div>
+  {p.id === 'full' && <span class="save">Save ${Math.min(...fullSavings)}–${Math.max(...fullSavings)} vs. booking separately</span>}
+  <ul>{bullets.map((b) => <li><Icon name="check" />{b}</li>)}</ul>
+  <div class="actions">
+    <BookBtn class={featured ? 'btn' : 'btn ghost'} />
+    {showMore && <a class="more-link" href={p.slug}>What's included →</a>}
+  </div>
+</div>

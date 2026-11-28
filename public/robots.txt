@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://startfreshauto.com/sitemap-index.xml

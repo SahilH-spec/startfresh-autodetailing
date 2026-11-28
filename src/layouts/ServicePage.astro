@@ -1,0 +1,94 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import PriceTable from '../components/PriceTable.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WorkPhoto from '../components/WorkPhoto.astro';
+import { smsHref, packages, type Pkg, type Faq } from '../data/business';
+import type { Photo } from '../data/photos';
+import { faqSchema, serviceSchema } from '../data/schema';
+
+interface Props {
+  p: Pkg;
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  answer: string;
+  photo: Photo;
+  photos?: Photo[];
+  faqItems: Faq[];
+}
+const { p, title, description, h1, intro, answer, photo, photos = [], faqItems } = Astro.props;
+const crumbs = [{ name: 'Services', href: '/services/' }, { name: p.name, href: p.slug }];
+const related = packages.filter((x) => x.id !== p.id);
+---
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  schema={[
+    serviceSchema({ name: p.name, description, path: p.slug, low: p.prices[0], high: p.prices[3], serviceType: 'Mobile car detailing' }),
+    faqSchema(faqItems),
+  ]}
+>
+  <PageHero kicker="Mobile detailing · Garland & nearby" title={h1} crumbs={crumbs}>
+    <div class="price-tag">from ${p.prices[0]} <small>· {p.time} on site</small></div>
+    <p>{intro}</p>
+    <div class="btns"><BookBtn /><a class="btn light" href={smsHref}>Text us a photo</a></div>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap split top-align">
+      <div class="prose">
+        <p class="answer">{answer}</p>
+        <h2>What's included</h2>
+        <slot name="includes" />
+        <slot />
+      </div>
+      <div>
+        <div class="photo"><WorkPhoto photo={photo} widths={[480, 640, 800]} sizes="(max-width: 860px) 100vw, 520px" /></div>
+        {photos.length > 0 && (
+          <div class="strip" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px">
+            {photos.map((ph) => <WorkPhoto photo={ph} widths={[300, 480]} sizes="(max-width: 860px) 50vw, 260px" />)}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Price</span>
+        <h2>{p.name} price by vehicle size</h2>
+        <p>The price you see is the price you pay for a typical car in your vehicle size. Add-ons such as pet hair are quoted from your photos before we start.</p>
+      </div>
+      <PriceTable only={p.id} caption={`${p.name} prices`} />
+      <p class="tbl-note">Not sure of your size? Text us the year, make and model. <a href="/pricing/#add-ons">See add-ons and ways to save</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Questions</span><h2>{p.name} FAQ</h2></div>
+      <FaqList items={faqItems} />
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Other services</span><h2>Need something different?</h2></div>
+      <div class="cards">
+        {related.map((r) => (
+          <a class="card" href={r.slug}><div class="cb"><h3>{r.name} · from ${r.prices[0]}</h3><p>{r.bestFor}</p><span class="go">See what's included →</span></div></a>
+        ))}
+        <a class="card" href="/maintenance-plans/"><div class="cb"><h3>Monthly plans · from $95/mo</h3><p>Keep a freshly detailed car looking that way with one or two visits a month.</p><span class="go">How plans work →</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

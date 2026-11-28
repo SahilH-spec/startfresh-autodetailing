@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import CheckList from '../components/CheckList.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WorkPhoto from '../components/WorkPhoto.astro';
+import { smsHref, plans, faqs, pkg } from '../data/business';
+import { photos } from '../data/photos';
+import { faqSchema, serviceSchema } from '../data/schema';
+
+const crumbs = [{ name: 'Services', href: '/services/' }, { name: 'Monthly Plans', href: '/maintenance-plans/' }];
+const faqItems = [
+  faqs.plan,
+  { q: 'Can I cancel?', a: 'Plans have a 3-month minimum, then run month to month. Cancel anytime before your next billing date.' },
+  { q: 'What if I need to skip a visit?', a: "Skipped visits aren't refunded. If it's been more than 5 weeks since your last visit, a $40 catch-up fee covers the extra work." },
+  { q: 'Is a plan cheaper than booking Full Details?', a: `Yes. A Full Detail every month would cost $${pkg('full').prices[0]}+ for a sedan. A plan is $95 a month, and it keeps the car close to just-detailed all the time.` },
+  { q: 'Does the plan include pet hair?', a: 'Pet hair and other add-ons are charged when we do them, at the add-on prices on our pricing page.' },
+];
+const description = 'Monthly mobile car detailing plans in Garland, Richardson and Plano: 1 or 2 visits a month from $95, with wash, sealant topper, vacuum, wipe-down and glass.';
+---
+<Base
+  title="Monthly Car Detailing Plans in Garland TX | Start Fresh"
+  description={description}
+  crumbs={crumbs}
+  schema={[serviceSchema({ name: 'Monthly maintenance detailing plan', description, path: '/maintenance-plans/', low: 95, high: 270, serviceType: 'Car detailing subscription' }), faqSchema(faqItems)]}
+>
+  <PageHero kicker="Monthly maintenance plans" title={'Keep it at "just detailed"'} crumbs={crumbs}>
+    <div class="price-tag">from $95 <small>/ month</small></div>
+    <p>We come on a set schedule, once or twice a month, and you never have to remember to book. Each visit takes {plans.visitTime}.</p>
+    <div class="btns"><BookBtn label="Start with a Full Detail" /><a class="btn light" href={smsHref}>Text us about a plan</a></div>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Plan prices</span>
+        <h2 class="h2">Pick one or two visits a month</h2>
+        <div class="tbl-wrap">
+          <table class="pt">
+            <thead><tr><th scope="col">Vehicle</th><th scope="col" class="num">1 visit / mo</th><th scope="col" class="num">2 visits / mo</th><th scope="col" class="num hide-s">Per visit on 2x</th></tr></thead>
+            <tbody>{plans.rows.map((r) => <tr><th scope="row">{r.size}</th><td class="num">${r.one}</td><td class="num">${r.two}</td><td class="num hide-s">${(r.two / 2).toFixed(2).replace('.00', '')}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="tbl-note">Outside our 30-minute area: +$20/month on 1x plans, +$40/month on 2x plans.</p>
+      </div>
+      <div class="panel">
+        <h3>Every visit includes</h3>
+        <CheckList items={plans.visitIncludes} />
+        <p class="muted" style="margin:0;font-size:14.5px">Upgrade any visit to a full clay and sealant refresh for +$50.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap split top-align">
+      <div>
+        <span class="eyebrow">How plans work</span>
+        <h2 class="h2">Simple, and on the calendar</h2>
+        <CheckList items={plans.howItWorks} />
+      </div>
+      <div class="photo"><WorkPhoto photo={photos.bmwBlack} widths={[480, 680]} sizes="(max-width: 860px) 100vw, 520px" /></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Questions</span><h2>Plan FAQ</h2></div>
+      <FaqList items={faqItems} />
+    </div>
+  </section>
+
+  <CtaBand title="Start with a Full Detail" text="Book your Full Detail, then join a plan the same day for 10% off your first month." />
+</Base>

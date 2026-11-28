@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import WorkPhoto from '../components/WorkPhoto.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { work } from '../data/photos';
+
+const crumbs = [{ name: 'Our Work', href: '/gallery/' }];
+const ba = work.filter((p) => p.beforeAfter);
+const interior = work.filter((p) => !p.beforeAfter && p.kind === 'interior');
+const exterior = work.filter((p) => !p.beforeAfter && p.kind === 'exterior');
+const sz = '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 360px';
+---
+<Base
+  title="Car Detailing Before & After Photos | Start Fresh"
+  description="Before and after photos of cars we've detailed around Garland and Richardson: interiors, exteriors, trucks, SUVs and sports cars. Real cars, no stock photos."
+  crumbs={crumbs}
+>
+  <PageHero kicker="Our work" title="Real cars, real results" crumbs={crumbs}>
+    <p>Every photo here is a car we detailed. We hide plates and faces, and we only share photos from customers who haven't opted out.</p>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Before and after</span><h2>The difference a detail makes</h2></div>
+      <div class="ggrid">{ba.map((p) => <WorkPhoto photo={p} sizes={sz} />)}</div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Interiors</span><h2>Inside</h2><p>From our <a href="/interior-detailing/">Interior Detail</a> and <a href="/full-detail/">Full Detail</a>.</p></div>
+      <div class="ggrid">{interior.map((p) => <WorkPhoto photo={p} sizes={sz} />)}</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Exteriors</span><h2>Outside</h2><p>From our <a href="/exterior-detailing/">Exterior + Clay + Sealant</a> and <a href="/full-detail/">Full Detail</a>.</p></div>
+      <div class="ggrid">{exterior.map((p) => <WorkPhoto photo={p} sizes={sz} />)}</div>
+    </div>
+  </section>
+
+  <CtaBand title="Your car could be next" />
+</Base>

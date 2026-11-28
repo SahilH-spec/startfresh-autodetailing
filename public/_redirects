@@ -1,0 +1,14 @@
+# Old URLs from earlier versions of the site
+/book.html            /book/          301
+/services.html        /services/      301
+/faq.html             /faq/           301
+/terms.html           /terms/         301
+/privacy.html         /privacy/       301
+/index.html           /               301
+# Common guesses
+/prices               /pricing/       301
+/plans                /maintenance-plans/  301
+/contact              /book/#text     301
+/interior             /interior-detailing/ 301
+/exterior             /exterior-detailing/ 301
+/areas                /service-areas/ 301

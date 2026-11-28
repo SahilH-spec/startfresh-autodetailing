@@ -1,0 +1,18 @@
+---
+import type { Crumb } from '../layouts/Base.astro';
+interface Props { kicker?: string; title: string; crumbs?: Crumb[] }
+const { kicker, title, crumbs = [] } = Astro.props;
+---
+<section class="page-hero">
+  <div class="slashes" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb"><ol>
+        <li><a href="/">Home</a></li>
+        {crumbs.map((c, i) => i === crumbs.length - 1 ? <li aria-current="page">{c.name}</li> : <li><a href={c.href}>{c.name}</a></li>)}
+      </ol></nav>
+    )}
+    <h1>{kicker && <span class="kicker">{kicker}</span>}{title}</h1>
+    <slot />
+  </div>
+</section>
