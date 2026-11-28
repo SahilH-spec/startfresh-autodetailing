@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { Image } from 'astro:assets';
+import { posts } from '../../data/blog';
+
+const crumbs = [{ name: 'Learn', href: '/blog/' }];
+---
+<Base
+  title="Learn About Car Detailing: Tips & Guides | Start Fresh"
+  description="Car care guides for North Texas drivers: detailing prices in DFW, how often to detail, pollen season, pet hair, sealant vs ceramic, and local guides."
+  crumbs={crumbs}
+>
+  <PageHero kicker="Learn" title="Learn about detailing" crumbs={crumbs}>
+    <p>Straight answers on keeping your car clean and protected in North Texas heat, pollen and hard water. Written by the Start Fresh team in Garland.</p>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cards posts">
+        {posts.map((p) => (
+          <a class="card" href={`/blog/${p.slug}/`}>
+            <div class="ci"><Image src={p.photo.src} alt="" widths={[360, 540]} sizes="(max-width: 760px) 100vw, 360px" loading="lazy" /></div>
+            <div class="cb">
+              <span class="eyebrow" style="font-size:11.5px;letter-spacing:.16em">{p.category}</span>
+              <h3 style="margin-top:6px">{p.headline}</h3>
+              <p>{p.intro}</p>
+              <span class="go">Read{p.readMin ? ` · ${p.readMin} min` : ''} →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

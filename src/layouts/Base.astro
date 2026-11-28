@@ -128,6 +128,7 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
     <nav class="mnav" id="mnav" aria-label="Mobile">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
       <a href="/about/">About</a>
+      <a href="/blog/">Learn about detailing</a>
       <a href={telHref}>Call {biz.phone}</a>
       <a href={smsHref}>Text {biz.phone}</a>
       <a class="btn" href={biz.bookUrl} target="_blank" rel="noopener">Book Now</a>
@@ -165,6 +166,7 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
           <li><a href="/service-areas/">Service Area</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/blog/">Learn about detailing</a></li>
         </ul></div>
         <div><h3>Book &amp; policies</h3><ul>
           <li><a href="/book/">Book online</a></li>
