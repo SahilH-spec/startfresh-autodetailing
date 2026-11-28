@@ -1,0 +1,35 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import CheckList from '../components/CheckList.astro';
+import { pkg, interiorIncludes, faqs, addOns } from '../data/business';
+import { photos } from '../data/photos';
+
+const p = pkg('interior');
+const items = [
+  faqs.stains,
+  { q: 'Do you shampoo or extract the seats and carpets?', a: 'Seats and carpets are spot cleaned as part of the Interior Detail. If you need something more, text us photos and we will tell you honestly what we can and can’t do.' },
+  faqs.petHair,
+  { q: 'Do you clean biohazards like vomit or mold?', a: 'Biohazards (vomit, mold, bodily fluids) are quoted case by case, and we may decline them for safety.' },
+  faqs.home,
+  faqs.water,
+];
+const interiorAddOns = addOns.filter((a) => /Pet hair|Heavy soil/.test(a.name));
+---
+<ServicePage
+  p={p}
+  title="Interior Car Detailing in Garland & Richardson | Start Fresh"
+  description="Mobile interior detailing in your driveway: mats, full vacuum, compressed-air vents, steam-cleaned surfaces, spot-cleaned seats and glass. From $149."
+  h1="Interior detailing at your home"
+  intro="A deep clean of everything inside: mats, carpets, seats, vents, dash, doors and glass. Done in your driveway while you get on with your day."
+  answer={`Interior detailing from Start Fresh starts at $${p.prices[0]} for a sedan or coupe and takes about ${p.time}. We remove and clean the floor mats, vacuum seats to trunk, blow out vents and seams with compressed air, steam clean hard surfaces, spot clean seats and carpets, and finish the glass.`}
+  photo={photos.focusBA}
+  photos={[photos.hondaSeats, photos.gmcInterior]}
+  faqItems={items}
+>
+  <Fragment slot="includes"><CheckList items={interiorIncludes} /></Fragment>
+  <h2>Who it's for</h2>
+  <p>{p.bestFor} Want the outside done too? The <a href="/full-detail/">Full Detail</a> adds the exterior for less than booking both.</p>
+  <h2>Common add-ons</h2>
+  <ul>{interiorAddOns.map((a) => <li><strong>{a.name}</strong> {a.price}: {a.covers}.</li>)}</ul>
+  <p>Add-ons are confirmed from your photos before the appointment, so you know the total first.</p>
+</ServicePage>

@@ -1,0 +1,213 @@
+---
+import '@fontsource/montserrat/800.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { biz, telHref, smsHref, areas } from '../data/business';
+
+export interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: Crumb[];
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  ogImage?: string;
+}
+
+const { title, description, crumbs = [], schema = [], noindex = false, ogImage } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, biz.url).href;
+const og = ogImage ? new URL(ogImage, biz.url).href : `${biz.url}/logo.png`;
+
+const nav = [
+  { href: '/services/', label: 'Services' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/maintenance-plans/', label: 'Monthly Plans' },
+  { href: '/gallery/', label: 'Our Work' },
+  { href: '/service-areas/', label: 'Service Area' },
+  { href: '/faq/', label: 'FAQ' },
+];
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+
+// Business entity, referenced by every page's Service/Breadcrumb markup via @id.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoWash',
+  '@id': `${biz.url}/#business`,
+  name: biz.name,
+  description: 'Mobile auto detailing at your home or office in Garland, Richardson, Plano and nearby northeast Dallas suburbs.',
+  url: `${biz.url}/`,
+  logo: `${biz.url}/logo.png`,
+  image: `${biz.url}/logo.png`,
+  telephone: '+1-903-776-4682',
+  email: biz.email,
+  priceRange: '$129–$349',
+  currenciesAccepted: 'USD',
+  paymentAccepted: 'Credit Card, Apple Pay, Google Pay, Cash',
+  address: { '@type': 'PostalAddress', addressLocality: biz.city, addressRegion: biz.region, addressCountry: 'US' },
+  areaServed: areas.schema.map((name) => ({ '@type': 'City', name })),
+  potentialAction: { '@type': 'ReserveAction', target: biz.bookUrl },
+};
+
+const breadcrumbSchema = crumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: new URL(c.href, biz.url).href,
+      })),
+    }
+  : null;
+
+const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={biz.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+
+  <!-- Google Tag Manager -->
+  <script is:inline define:vars={{ gtmId: biz.gtmId, adsId: biz.adsId }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', adsId);
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    (function(d){
+      var load = function(src){ var s = d.createElement('script'); s.async = true; s.src = src; d.head.appendChild(s); };
+      load('https://www.googletagmanager.com/gtm.js?id=' + gtmId);
+      load('https://www.googletagmanager.com/gtag/js?id=' + adsId);
+    })(document);
+  </script>
+  <!-- Meta Pixel -->
+  <script is:inline define:vars={{ pixelId: biz.metaPixelId }}>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', pixelId);
+    fbq('track', 'PageView');
+  </script>
+
+  {jsonLd.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <slot name="head" />
+</head>
+<body>
+  <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${biz.gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label={`${biz.name} home`}><Image src={logo} alt={biz.name} height={104} loading="eager" /></a>
+      <nav class="nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="call" href={telHref}>{biz.phone}</a>
+      <a class="btn sm" href={biz.bookUrl} target="_blank" rel="noopener">Book Now</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Mobile">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a href="/about/">About</a>
+      <a href={telHref}>Call {biz.phone}</a>
+      <a href={smsHref}>Text {biz.phone}</a>
+      <a class="btn" href={biz.bookUrl} target="_blank" rel="noopener">Book Now</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fgrid">
+        <div>
+          <a class="flogo" href="/"><Image src={logo} alt={biz.name} height={88} loading="lazy" /></a>
+          <p>Mobile auto detailing in your driveway in Garland, Richardson, Plano and nearby. Owner-operated and insured.</p>
+          <p class="contact">
+            <span>Call or text <a href={telHref}>{biz.phone}</a></span>
+            <a href={`mailto:${biz.email}`}>{biz.email}</a>
+            <span>{biz.hoursShort}</span>
+          </p>
+        </div>
+        <div><h3>Services</h3><ul>
+          <li><a href="/full-detail/">Full Detail</a></li>
+          <li><a href="/interior-detailing/">Interior Detail</a></li>
+          <li><a href="/exterior-detailing/">Exterior + Clay + Sealant</a></li>
+          <li><a href="/maintenance-plans/">Monthly Plans</a></li>
+          <li><a href="/mobile-detailing/">How mobile works</a></li>
+        </ul></div>
+        <div><h3>Company</h3><ul>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/gallery/">Our Work</a></li>
+          <li><a href="/service-areas/">Service Area</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul></div>
+        <div><h3>Book &amp; policies</h3><ul>
+          <li><a href="/book/">Book online</a></li>
+          <li><a href="/terms/">Terms &amp; Conditions</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/#t5">Cancellations</a></li>
+        </ul></div>
+      </div>
+      <div class="fbase"><span>© {new Date().getFullYear()} {biz.name} · {biz.city}, Texas</span><span>No deposit. Pay when it's done.</span></div>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <a class="btn ghost" href={telHref} aria-label={`Call ${biz.phone}`}>Call</a>
+    <a class="btn ghost" href={smsHref} aria-label={`Text ${biz.phone}`}>Text</a>
+    <a class="btn" href={biz.bookUrl} target="_blank" rel="noopener">Book Now</a>
+  </div>
+
+  <script is:inline define:vars={{ bookLabel: biz.adsBookLabel, callLabel: biz.adsCallLabel }}>
+    (function () {
+      var btn = document.querySelector('.menu-btn'), menu = document.getElementById('mnav');
+      if (btn && menu) {
+        var close = function () { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu'); };
+        btn.addEventListener('click', function () {
+          var open = menu.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        });
+        menu.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      }
+      // Conversion tracking: Square booking, call and text taps.
+      // Pushes GA4-style events to the dataLayer (for GTM) and fires the Google Ads + Meta conversions.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var h = a.getAttribute('href') || '', ev = null, label = null;
+        if (/squareup\.com\/appointments|square\.site/.test(h)) { ev = 'click_book'; label = bookLabel; }
+        else if (/^tel:/i.test(h)) { ev = 'click_call'; label = callLabel; }
+        else if (/^sms:/i.test(h)) { ev = 'click_text'; label = callLabel; }
+        if (!ev) return;
+        window.dataLayer && dataLayer.push({ event: ev, link_url: h, page_path: location.pathname });
+        if (typeof window.gtag === 'function') gtag('event', 'conversion', { send_to: label });
+        if (typeof window.fbq === 'function') fbq('track', ev === 'click_book' ? 'Schedule' : 'Contact');
+      });
+    })();
+  </script>
+</body>
+</html>

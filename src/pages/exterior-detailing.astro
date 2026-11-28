@@ -1,0 +1,35 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import CheckList from '../components/CheckList.astro';
+import { pkg, exteriorIncludes, faqs, addOns } from '../data/business';
+import { photos } from '../data/photos';
+
+const p = pkg('exterior');
+const items = [
+  { q: 'What does clay and iron decontamination do?', a: 'Washing removes loose dirt. Iron remover and a clay bar remove the bonded grime and brake dust that washing leaves behind, so the paint feels smooth and the sealant can bond properly.' },
+  { q: 'How long does the sealant last?', a: 'About 2–3 months with normal washing. A monthly plan visit tops it up so protection stays strong.' },
+  faqs.ceramic,
+  faqs.rain,
+  faqs.water,
+];
+const extAddOns = addOns.filter((a) => /Headlight|water-spot|trim|Engine/.test(a.name));
+---
+<ServicePage
+  p={p}
+  title="Exterior Detail with Clay & Sealant, Garland TX | Start Fresh"
+  description="Mobile exterior detail: wheels and wells, water-saving hand wash, iron and clay decontamination and spray sealant with 2–3 months of protection. From $129."
+  h1="Exterior + Clay + Sealant"
+  intro="Smooth, glossy, protected paint. A careful hand wash, iron and clay decontamination, and a spray sealant, done in your driveway with a water-saving method."
+  answer={`Our Exterior + Clay + Sealant starts at $${p.prices[0]} for a sedan or coupe and takes about ${p.time}. It includes wheels, tires and wheel wells, a rinseless or foam hand wash, iron and clay decontamination, a microfiber hand dry, spray sealant with about 2–3 months of protection, exterior glass and tire dressing.`}
+  photo={photos.ramBA}
+  photos={[photos.blackSedanBA, photos.audiWheel]}
+  faqItems={items}
+>
+  <Fragment slot="includes"><CheckList items={exteriorIncludes} /></Fragment>
+  <h2>Who it's for</h2>
+  <p>{p.bestFor} Run your hand across the hood after a normal wash. If it feels gritty, clay decontamination is what fixes it.</p>
+  <h2>Exterior add-ons</h2>
+  <ul>{extAddOns.map((a) => <li><strong>{a.name}</strong> {a.price}: {a.covers}.</li>)}</ul>
+  <h2>Water-saving and driveway-friendly</h2>
+  <p>We use a rinseless or foam method that needs a fraction of the water of a hose wash. Nothing runs into the street or storm drain, and we leave your driveway as clean as we found it.</p>
+</ServicePage>

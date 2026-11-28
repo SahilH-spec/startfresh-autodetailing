@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import CheckList from '../components/CheckList.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WorkPhoto from '../components/WorkPhoto.astro';
+import { biz, smsHref, onSiteNeeds, faqs } from '../data/business';
+import { photos } from '../data/photos';
+import { faqSchema } from '../data/schema';
+
+const crumbs = [{ name: 'Services', href: '/services/' }, { name: 'How mobile detailing works', href: '/mobile-detailing/' }];
+const faqItems = [faqs.water, faqs.home, faqs.where, faqs.hours, faqs.rain, faqs.twoCars];
+---
+<Base
+  title="How Mobile Car Detailing Works | Start Fresh, Garland TX"
+  description="We detail your car in your driveway, garage or private spot. No water or power needed, nothing into storm drains, and you pay after the walkthrough."
+  crumbs={crumbs}
+  schema={[faqSchema(faqItems)]}
+>
+  <PageHero kicker="Mobile detailing" title="We come to you" crumbs={crumbs}>
+    <p>Your car gets detailed in your driveway, garage or a private parking spot while you get on with your day. You're only needed at the start and the end.</p>
+    <div class="btns"><BookBtn /><a class="btn light" href={smsHref}>Text us a photo</a></div>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Your appointment</span><h2>What happens on the day</h2></div>
+      <div class="steps3 steps4">
+        <div class="step"><b>1</b><h3>We text when we're on the way</h3><p>You'll get booking texts from us, including an on-the-way message. Reply STOP any time.</p></div>
+        <div class="step"><b>2</b><h3>Walkaround and photos</h3><p>We walk around the car with you and photograph it before we start, so there are no surprises later.</p></div>
+        <div class="step"><b>3</b><h3>We detail it</h3><p>Go about your day. The car just needs to be unlocked or the keys available.</p></div>
+        <div class="step"><b>4</b><h3>Final walkthrough, then pay</h3><p>You check the car with us. Only then do we charge your saved card, or you can pay with Apple Pay, Google Pay or cash.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap split top-align">
+      <div>
+        <span class="eyebrow">What we need on site</span>
+        <h2 class="h2">A spot to work, and that's about it</h2>
+        <CheckList items={onSiteNeeds} />
+        <p>We keep wash water off streets and out of storm drains, and we leave your driveway as clean as we found it.</p>
+        <p>Detailing a car at work? That's fine if we have permission to use the parking spot. A second vehicle at the same address on the same day is 10% off.</p>
+      </div>
+      <div class="photo"><WorkPhoto photo={photos.tesla} widths={[480, 680]} sizes="(max-width: 860px) 100vw, 520px" /></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split top-align">
+      <div>
+        <span class="eyebrow">When and where</span>
+        <h2 class="h2">Weekends, around Garland</h2>
+        <p class="lede">{biz.hours}. Weekday times are coming later. We serve about 30 minutes from Garland, with a ${biz.visitMinimum} minimum for any single visit.</p>
+        <a href="/service-areas/">See the cities we cover →</a>
+      </div>
+      <div class="panel">
+        <h3>Weather</h3>
+        <p>Rain or freezing temperatures mean a free reschedule, our call or yours. Sealant needs dry conditions to set, so we won't apply it when it would waste your money.</p>
+        <h3>Cancellations</h3>
+        <p style="margin:0">Free with 24+ hours' notice. Less than 24 hours, or a no-show, is a $40 fee charged to the saved card.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Questions</span><h2>Mobile detailing FAQ</h2></div>
+      <FaqList items={faqItems} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

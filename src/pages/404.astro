@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import BookBtn from '../components/BookBtn.astro';
+import { biz, telHref } from '../data/business';
+---
+<Base title="Page not found | Start Fresh Auto Detailing" description="That page doesn't exist." noindex>
+  <section class="page-hero">
+    <div class="slashes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <h1>Page not found</h1>
+      <p>That page doesn't exist. Try one of these, or call or text <a href={telHref} style="color:inherit">{biz.phone}</a>.</p>
+      <div class="btns"><a class="btn" href="/">Home page</a><a class="btn light" href="/pricing/">Prices</a><BookBtn class="btn light" /></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="cards">
+        <a class="card" href="/full-detail/"><div class="cb"><h3>Full Detail</h3><p>Inside and out, from $229.</p><span class="go">See details →</span></div></a>
+        <a class="card" href="/interior-detailing/"><div class="cb"><h3>Interior Detail</h3><p>A deep clean of the inside, from $149.</p><span class="go">See details →</span></div></a>
+        <a class="card" href="/exterior-detailing/"><div class="cb"><h3>Exterior + Clay + Sealant</h3><p>Smooth, glossy, protected paint, from $129.</p><span class="go">See details →</span></div></a>
+        <a class="card" href="/maintenance-plans/"><div class="cb"><h3>Monthly Plans</h3><p>Keep it at "just detailed", from $95/month.</p><span class="go">See details →</span></div></a>
+      </div>
+    </div>
+  </section>
+</Base>

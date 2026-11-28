@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.DS_Store
+
+# Built zips for manual Cloudflare upload
+*.zip

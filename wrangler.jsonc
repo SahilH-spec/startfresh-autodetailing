@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers with static assets. Build first: npm run build
+  "name": "startfresh-autodetailing",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

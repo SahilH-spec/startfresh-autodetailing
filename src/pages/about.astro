@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Features from '../components/Features.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WorkPhoto from '../components/WorkPhoto.astro';
+import { biz, telHref } from '../data/business';
+import { photos } from '../data/photos';
+
+const crumbs = [{ name: 'About', href: '/about/' }];
+---
+<Base
+  title="About Start Fresh Auto Detailing | Garland, TX"
+  description="Start Fresh is an owner-operated, insured mobile detailing business in Garland, Texas. Honest prices, no deposit, and a 48-hour fix promise."
+  crumbs={crumbs}
+>
+  <PageHero kicker="About us" title="Every car deserves a fresh start" crumbs={crumbs}>
+    <p>Start Fresh Auto Detailing is an owner-operated mobile detailing business based in Garland, Texas.</p>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap split top-align">
+      <div class="prose">
+        <!-- Owner's story goes here: a few sentences in your own words, plus a photo of you with the setup. -->
+        <h2>Why we started</h2>
+        <p>Most people don't have a free Saturday to spend at a car wash, and most quick washes don't get the inside clean. We started Start Fresh to bring a real detail to your driveway, at a price you can see before you book.</p>
+        <h2>How we work</h2>
+        <p>Small and personal on purpose. The person who books your appointment is the person who details your car, walks it with you and answers your texts. We photograph the car before we start, tell you the price before we do any extra work, and charge your card only after you've seen the result.</p>
+        <p>We use a water-saving rinseless method, keep everything out of the storm drains, and leave your driveway as clean as we found it.</p>
+        <h2>What we don't do (yet)</h2>
+        <p>We don't offer paint correction or ceramic coatings yet. When we do, it will be because we can do them well. Until then, we'll tell you honestly what a detail can and can't fix.</p>
+        <p>Questions? Call or text <a href={telHref}>{biz.phone}</a> or email <a href={`mailto:${biz.email}`}>{biz.email}</a>.</p>
+      </div>
+      <div class="photo"><WorkPhoto photo={photos.rangeRover} widths={[382]} sizes="(max-width: 860px) 100vw, 382px" /></div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Our promise</span><h2>What you can count on</h2></div>
+      <Features />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

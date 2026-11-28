@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import PriceTable from '../components/PriceTable.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { biz, smsHref, plans, addOns, offers, policies, faqs, savingsRange } from '../data/business';
+import { faqSchema } from '../data/schema';
+
+const crumbs = [{ name: 'Pricing', href: '/pricing/' }];
+const faqItems = [faqs.deposit, faqs.minimum, faqs.cancel, faqs.petHair, faqs.twoCars];
+
+// What's included at a glance: [Full, Interior, Exterior, Plan visit]
+const Y = true, N = false;
+const glance: [string, (boolean | string)[]][] = [
+  ['Full vacuum, seats to trunk', [Y, Y, N, Y]],
+  ['Floor mats cleaned', [Y, Y, N, Y]],
+  ['Vents and seams blown out', [Y, Y, N, N]],
+  ['Hard surfaces steam and wipe cleaned', [Y, Y, N, 'Wipe-down']],
+  ['Seats and carpets spot cleaned', [Y, Y, N, N]],
+  ['Door jambs', [Y, Y, N, N]],
+  ['Interior glass', [Y, Y, N, Y]],
+  ['Wheels and tires cleaned', [Y, N, Y, Y]],
+  ['Hand wash and dry', [Y, N, Y, Y]],
+  ['Iron and clay decontamination', [Y, N, Y, N]],
+  ['Spray sealant', ['2–3 months', N, '2–3 months', 'Topper']],
+  ['Exterior glass', [Y, N, Y, Y]],
+  ['Tire dressing', [Y, N, Y, N]],
+  ['Before and after photos', [Y, Y, Y, Y]],
+];
+---
+<Base
+  title="Mobile Detailing Prices, Garland & Richardson | Start Fresh"
+  description="Detailing prices by vehicle size: Full Detail $229–$349, Interior $149–$239, Exterior + Clay + Sealant $129–$189, monthly plans from $95. No deposit."
+  crumbs={crumbs}
+  schema={[faqSchema(faqItems)]}
+>
+  <PageHero kicker="Pricing" title="Detailing prices, up front" crumbs={crumbs}>
+    <p>Every price by vehicle size, what each package includes, add-ons and ways to save. No deposit: we save your card at booking and charge it only after you've walked through the finished car.</p>
+    <div class="btns"><BookBtn /><a class="btn light" href={smsHref}>Text us for a quote</a></div>
+  </PageHero>
+
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Detailing packages</span>
+        <h2>Prices by vehicle size</h2>
+        <p>The Full Detail is our most popular package: inside and out, with clay and sealant, for {savingsRange} less than booking the Interior and Exterior packages separately.</p>
+      </div>
+      <PriceTable caption="Detailing package prices by vehicle size" />
+      <p class="tbl-note">${biz.visitMinimum} minimum for any single visit. Paint correction and ceramic coatings aren't offered yet.</p>
+    </div>
+  </section>
+
+  <section class="sec white" id="compare">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Compare</span><h2>What's included at a glance</h2><p><a href="/full-detail/">Full Detail</a> · <a href="/interior-detailing/">Interior Detail</a> · <a href="/exterior-detailing/">Exterior + Clay + Sealant</a> · <a href="/maintenance-plans/">Monthly plan visit</a></p></div>
+      <div class="tbl-wrap">
+        <table class="pt wide glance">
+          <thead><tr><th scope="col">Service</th><th scope="col" class="c">Full</th><th scope="col" class="c">Interior</th><th scope="col" class="c">Exterior</th><th scope="col" class="c">Plan visit</th></tr></thead>
+          <tbody>
+            {glance.map(([label, vals]) => (
+              <tr><th scope="row">{label}</th>{vals.map((v) => (
+                <td class="c">{v === true ? <span class="yes" aria-label="Included">✓</span> : v === false ? <span class="no" aria-label="Not included">–</span> : <span>{v}</span>}</td>
+              ))}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="plans">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Monthly maintenance plans</span>
+        <h2 class="h2">From $95 a month</h2>
+        <p class="lede">Keep your car at "just detailed" with one or two visits a month on a set schedule. Plans start with a Full Detail at the regular price, and joining the same day saves 10% on your first month.</p>
+        <a class="btn" href="/maintenance-plans/">How plans work</a>
+      </div>
+      <div class="tbl-wrap">
+        <table class="pt">
+          <thead><tr><th scope="col">Vehicle</th><th scope="col" class="num">1 visit / mo</th><th scope="col" class="num">2 visits / mo</th><th scope="col" class="num hide-s">Per visit on 2x</th></tr></thead>
+          <tbody>{plans.rows.map((r) => <tr><th scope="row">{r.size}</th><td class="num">${r.one}</td><td class="num">${r.two}</td><td class="num hide-s">${(r.two / 2).toFixed(2).replace('.00', '')}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white" id="add-ons">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Add-ons</span>
+        <h2>Add-on services</h2>
+        <p>Add-ons go on top of a package and are quoted from your photos before we start.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="pt mstack">
+          <thead><tr><th scope="col">Add-on</th><th scope="col">Price</th><th scope="col">What it covers</th></tr></thead>
+          <tbody>{addOns.map((a) => <tr><th scope="row">{a.name}</th><td style="font-weight:600">{a.price}</td><td>{a.covers}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="tbl-note">Biohazards (vomit, mold, bodily fluids) are quoted case by case, and we may decline them for safety.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="save">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Ways to save</span><h2>Offers and gift cards</h2></div>
+      <div class="tbl-wrap">
+        <table class="pt mstack">
+          <thead><tr><th scope="col">Offer</th><th scope="col">Savings</th><th scope="col">Details</th></tr></thead>
+          <tbody>{offers.map((o) => <tr><th scope="row">{o.name}</th><td style="font-weight:600">{o.save}</td><td>{o.details}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="tbl-note">Discounts don't stack on the same service, except referral credit, which can be used with any offer. Want a gift card? <a href={smsHref}>Text us</a> and we'll send it.</p>
+    </div>
+  </section>
+
+  <section class="sec white" id="policies">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Booking, payment and policies</span>
+        <h2>No deposit. Pay when it's done.</h2>
+        <p>We save your card at booking and charge it only after you've walked through the finished car.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="pt mstack">
+          <thead><tr><th scope="col">Policy</th><th scope="col">What it means</th></tr></thead>
+          <tbody>{policies.map((x) => <tr><th scope="row">{x.name}</th><td>{x.text}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="tbl-note">Full service terms are shown and accepted when you book online. Read them any time in our <a href="/terms/">Terms &amp; Conditions</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Questions</span><h2>Pricing questions</h2></div>
+      <FaqList items={faqItems} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

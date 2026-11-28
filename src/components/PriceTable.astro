@@ -1,0 +1,21 @@
+---
+import { packages, sizes, sizesShort } from '../data/business';
+interface Props { only?: string; caption?: string }
+const { only, caption } = Astro.props;
+const rows = only ? packages.filter((p) => p.id === only) : packages;
+---
+<div class="tbl-wrap">
+  <table class="pt wide stack">
+    {caption && <caption class="sr-only" style="position:absolute;left:-9999px">{caption}</caption>}
+    <thead><tr><th scope="col">Package</th>{sizes.map((s) => <th scope="col" class="num">{s}</th>)}<th scope="col" class="num">Time on site</th></tr></thead>
+    <tbody>
+      {rows.map((p) => (
+        <tr class={p.id === 'full' && !only ? 'hl' : undefined}>
+          <th scope="row">{p.name}{p.id === 'full' && !only && <small>Most popular</small>}</th>
+          {p.prices.map((v, i) => <td class="num" data-label={sizesShort[i]}>${v}</td>)}
+          <td class="num" data-label="Time on site">{p.time}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

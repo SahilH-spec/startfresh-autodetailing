@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqs, pkg, savingsRange } from '../data/business';
+import { faqSchema } from '../data/schema';
+
+const crumbs = [{ name: 'FAQ', href: '/faq/' }];
+const groups = [
+  {
+    h: 'Booking and payment',
+    items: [faqs.book, faqs.deposit, faqs.cancel, faqs.minimum, faqs.twoCars],
+  },
+  {
+    h: 'On the day',
+    items: [faqs.home, faqs.water, faqs.where, faqs.hours, faqs.rain],
+  },
+  {
+    h: 'Services and results',
+    items: [
+      { q: 'Which package should I choose?', a: `If the car hasn't been detailed in a few months, the Full Detail. It covers inside and out for ${savingsRange} less than booking the two separately. If only the inside or outside needs work, choose the Interior Detail or Exterior + Clay + Sealant.` },
+      { q: 'How much does a Full Detail cost?', a: `From $${pkg('full').prices[0]} for a sedan or coupe up to $${pkg('full').prices[3]} for a minivan or 3-row SUV.` },
+      faqs.often,
+      faqs.stains,
+      faqs.petHair,
+      faqs.ceramic,
+      faqs.happy,
+    ],
+  },
+  {
+    h: 'Monthly plans',
+    items: [faqs.plan, { q: 'How much is a monthly plan?', a: 'From $95 a month for one visit or $170 for two, for a sedan or coupe. Larger vehicles cost a little more.' }],
+  },
+];
+const all = groups.flatMap((g) => g.items);
+---
+<Base
+  title="Mobile Car Detailing FAQ | Start Fresh Auto Detailing"
+  description="Answers about booking, payment, water and power, weather, stains, sealant vs ceramic coating, monthly plans and our 48-hour fix promise."
+  crumbs={crumbs}
+  schema={[faqSchema(all)]}
+>
+  <PageHero kicker="FAQ" title="Questions and answers" crumbs={crumbs}>
+    <p>Our promise: on time, honest price, and if we missed something, we come back within 48 hours and fix it free.</p>
+  </PageHero>
+
+  {groups.map((g, i) => (
+    <section class:list={['sec', { white: i % 2 === 1 }]}>
+      <div class="wrap">
+        <div class="sec-head"><h2>{g.h}</h2></div>
+        <FaqList items={g.items} />
+      </div>
+    </section>
+  ))}
+
+  <CtaBand title="Still have a question?" />
+</Base>

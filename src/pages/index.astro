@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import BookBtn from '../components/BookBtn.astro';
+import PackageGrid from '../components/PackageGrid.astro';
+import Features from '../components/Features.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WorkPhoto from '../components/WorkPhoto.astro';
+import { Image } from 'astro:assets';
+import { biz, smsHref, plans, areas, faqs, savingsRange } from '../data/business';
+import { photos } from '../data/photos';
+import { faqSchema } from '../data/schema';
+
+const faqItems = [faqs.book, faqs.deposit, faqs.water, faqs.home, faqs.often, faqs.ceramic, faqs.happy];
+const strip = [photos.focusBA, photos.bmwBlue, photos.hondaSeats, photos.ramBA, photos.mercedesAmg, photos.buickInterior, photos.audiHoodBA, photos.tesla];
+---
+<Base
+  title="Mobile Car Detailing in Garland & Richardson TX | Start Fresh"
+  description="Mobile car detailing in your driveway in Garland, Richardson, Plano and Rowlett. Full Detail from $229. No deposit, pay after you see the car. (903) 776-4682."
+  schema={[faqSchema(faqItems)]}
+  ogImage="/logo.png"
+>
+  <section class="hero">
+    <div class="slashes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span class="kicker">Mobile auto detailing · Garland, Richardson &amp; Plano</span>Every car deserves a fresh start.</h1>
+        <p class="sub">We detail your car in your driveway and hand it back with that new-car feeling, inside and out. Full Detail from $229. Book online in a minute, and pay only after you've walked through the finished car.</p>
+        <div class="btns">
+          <BookBtn />
+          <a class="btn light" href={smsHref}>Text us a photo</a>
+        </div>
+        <ul class="trust">
+          <li>No deposit</li><li>Pay when it's done</li><li>48-hour fix promise</li><li>Insured</li>
+        </ul>
+      </div>
+      <div class="hero-img">
+        <Image src={photos.camaroDoor.src} alt={photos.camaroDoor.alt} widths={[480, 680]} sizes="(max-width: 860px) 100vw, 460px" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Detailing packages</span>
+        <h2>Pick your detail</h2>
+        <p>Starting prices for a sedan or coupe. SUVs, trucks and minivans cost a little more; see <a href="/pricing/">every price by vehicle size</a>. The Full Detail saves {savingsRange} over booking the other two separately.</p>
+      </div>
+      <PackageGrid />
+      <p class="tbl-note">Add-ons such as pet hair or headlight restoration are quoted from your photos before we start. ${biz.visitMinimum} minimum per visit.</p>
+    </div>
+  </section>
+
+  <section class="sec white" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Book it. We confirm. We detail.</h2>
+      </div>
+      <div class="steps3">
+        <div class="step"><b>1</b><h3>Book online or text us</h3><p>Pick your package, vehicle size and a weekend time. Or text your ZIP, vehicle and 2–3 photos to {biz.phone}.</p></div>
+        <div class="step"><b>2</b><h3>We confirm by text</h3><p>We confirm the time, your address and the price. Your card is saved but not charged.</p></div>
+        <div class="step"><b>3</b><h3>We detail it at your place</h3><p>We bring everything we need. When we're done, we walk the car with you, and then you pay.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="offer">
+        <div>
+          <h2>Founding customer: $25 off your first Full Detail</h2>
+          <p>We're building our name in Garland one car at a time. Book a Full Detail by December 31, 2026 and we'll take $25 off when the job is done. One per customer.</p>
+        </div>
+        <BookBtn />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Our work</span>
+        <h2>Real cars, real results</h2>
+        <p>Every photo here is a car we detailed. No stock photos.</p>
+      </div>
+      <div class="strip">
+        {strip.map((p) => <WorkPhoto photo={p} widths={[300, 480]} sizes="(max-width: 760px) 50vw, 270px" />)}
+      </div>
+      <p style="margin-top:18px"><a class="btn ghost" href="/gallery/">See the full gallery</a></p>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Why Start Fresh</span>
+        <h2>What you can count on</h2>
+        <p>We'd rather be the detailer you trust than the cheapest one you found.</p>
+      </div>
+      <Features />
+    </div>
+  </section>
+
+  <section class="sec" id="plan">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Monthly maintenance plans</span>
+        <h2 class="h2">Keep it at "just detailed"</h2>
+        <p class="lede">After your Full Detail, we come back once or twice a month on a set schedule, so you never have to remember to book. Each visit takes {plans.visitTime}: rinseless wash, sealant topper, vacuum, interior wipe-down and glass.</p>
+        <ul class="list">
+          <li><Icon name="check" /><span>From <strong>$95 a month</strong> for one visit, or <strong>$170</strong> for two</span></li>
+          <li><Icon name="check" /><span>10% off your first month when you join the day of your Full Detail</span></li>
+          <li><Icon name="check" /><span>First pick of weekend slots</span></li>
+          <li><Icon name="check" /><span>3-month minimum, then month to month</span></li>
+        </ul>
+        <a class="btn" href="/maintenance-plans/">See plan details</a>
+      </div>
+      <div class="tbl-wrap">
+        <table class="pt">
+          <thead><tr><th scope="col">Vehicle</th><th scope="col" class="num">1 visit / mo</th><th scope="col" class="num">2 visits / mo</th></tr></thead>
+          <tbody>
+            {plans.rows.map((r) => <tr><th scope="row">{r.size}</th><td class="num">${r.one}</td><td class="num">${r.two}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white" id="area">
+    <div class="wrap split top-align">
+      <div>
+        <span class="eyebrow">Service area</span>
+        <h2 class="h2">We come to you, about 30 minutes from Garland</h2>
+        <p class="lede">We detail cars at homes and workplaces across northeast Dallas. Farther out? Ask us, and we'll quote a travel fee if we can fit you in.</p>
+        <ul class="towns">
+          {areas.core.map((t) => <li>{t}</li>)}
+          {areas.partial.map((t) => <li class="part">Parts of {t}</li>)}
+        </ul>
+        <a href="/service-areas/">Service area details and what we need on site →</a>
+      </div>
+      <div class="panel">
+        <h3>Hours</h3>
+        <p>{biz.hours}. Weekday times are coming later.</p>
+        <h3>What we need</h3>
+        <p style="margin:0">A driveway, garage or private spot we're allowed to use. Water and power are optional: our rinseless method works without either.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Questions</span><h2>Quick answers</h2></div>
+      <FaqList items={faqItems} />
+      <p style="margin-top:14px"><a href="/faq/">All questions and answers →</a></p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
