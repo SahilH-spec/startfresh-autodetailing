@@ -16,9 +16,11 @@ interface Props {
   schema?: Record<string, unknown>[];
   noindex?: boolean;
   ogImage?: string;
+  /** Main button in the sticky phone bar. Defaults to Book Now (Square). */
+  mbarCta?: { href: string; label: string };
 }
 
-const { title, description, crumbs = [], schema = [], noindex = false, ogImage } = Astro.props;
+const { title, description, crumbs = [], schema = [], noindex = false, ogImage, mbarCta } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, biz.url).href;
 const og = ogImage ? new URL(ogImage, biz.url).href : `${biz.url}/logo.png`;
@@ -128,6 +130,7 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
     <nav class="mnav" id="mnav" aria-label="Mobile">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
       <a href="/about/">About</a>
+      <a href="/gift-cards/">Gift cards</a>
       <a href="/blog/">Learn about detailing</a>
       <a href={telHref}>Call {biz.phone}</a>
       <a href={smsHref}>Text {biz.phone}</a>
@@ -170,6 +173,7 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
         </ul></div>
         <div><h3>Book &amp; policies</h3><ul>
           <li><a href="/book/">Book online</a></li>
+          <li><a href="/gift-cards/">Gift cards</a></li>
           <li><a href="/terms/">Terms &amp; Conditions</a></li>
           <li><a href="/privacy/">Privacy Policy</a></li>
           <li><a href="/terms/#t5">Cancellations</a></li>
@@ -182,7 +186,9 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
   <div class="mbar">
     <a class="btn ghost" href={telHref} aria-label={`Call ${biz.phone}`}>Call</a>
     <a class="btn ghost" href={smsHref} aria-label={`Text ${biz.phone}`}>Text</a>
-    <a class="btn" href={biz.bookUrl} target="_blank" rel="noopener">Book Now</a>
+    {mbarCta
+      ? <a class="btn" href={mbarCta.href}>{mbarCta.label}</a>
+      : <a class="btn" href={biz.bookUrl} target="_blank" rel="noopener">Book Now</a>}
   </div>
 
   <script is:inline define:vars={{ bookLabel: biz.adsBookLabel, callLabel: biz.adsCallLabel }}>
@@ -198,19 +204,20 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
         menu.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
       }
-      // Conversion tracking: Square booking, call and text taps.
+      // Conversion tracking: Square booking, gift card, call and text taps.
       // Pushes GA4-style events to the dataLayer (for GTM) and fires the Google Ads + Meta conversions.
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a) return;
         var h = a.getAttribute('href') || '', ev = null, label = null;
-        if (/squareup\.com\/appointments|square\.site/.test(h)) { ev = 'click_book'; label = bookLabel; }
+        if (/squareup\.com\/gift/.test(h)) { ev = 'click_gift_card'; }
+        else if (/squareup\.com\/appointments|square\.site/.test(h)) { ev = 'click_book'; label = bookLabel; }
         else if (/^tel:/i.test(h)) { ev = 'click_call'; label = callLabel; }
         else if (/^sms:/i.test(h)) { ev = 'click_text'; label = callLabel; }
         if (!ev) return;
         window.dataLayer && dataLayer.push({ event: ev, link_url: h, page_path: location.pathname });
-        if (typeof window.gtag === 'function') gtag('event', 'conversion', { send_to: label });
-        if (typeof window.fbq === 'function') fbq('track', ev === 'click_book' ? 'Schedule' : 'Contact');
+        if (label && typeof window.gtag === 'function') gtag('event', 'conversion', { send_to: label });
+        if (typeof window.fbq === 'function') fbq('track', ev === 'click_book' ? 'Schedule' : ev === 'click_gift_card' ? 'InitiateCheckout' : 'Contact');
       });
     })();
   </script>
