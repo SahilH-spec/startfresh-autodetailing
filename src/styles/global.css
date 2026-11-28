@@ -343,3 +343,19 @@ footer .contact{display:grid;gap:4px;margin:0}
 .way h3{font-size:18px;margin-bottom:6px}
 .way p{color:var(--muted);font-size:15px;margin:0 0 12px}
 .way .go{margin-top:auto;font-weight:600;color:var(--coral-ink);font-size:14.5px}
+
+/* wider, roomier header on desktop */
+.top .wrap{max-width:1400px;gap:clamp(20px,2.4vw,40px)}
+.nav{gap:clamp(18px,2.2vw,36px)}
+.top .call{margin-left:clamp(4px,1vw,16px)}
+@media (max-width:1180px){.top .call{display:none}}
+@media (max-width:960px){
+  .top .wrap{height:60px;gap:10px}
+  .top .brand img{height:44px}
+  .nav{display:none}
+  .top .btn{margin-left:auto}
+  .menu-btn{display:grid}
+  .mnav.open{display:block;position:absolute;left:0;right:0;top:60px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);padding:4px max(4vw,16px) 18px;max-height:calc(100vh - 60px);overflow:auto}
+  .mnav a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:16.5px}
+  .mnav .btn{display:flex;margin-top:14px;border:0;color:#000;font-size:16px}
+}
