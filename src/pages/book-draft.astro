@@ -14,7 +14,7 @@ import { biz, telHref, smsHref } from '../data/business';
 import { serviceZips } from '../data/zips';
 import {
   bookingRules, bookingSizes, services, petHairOptions, addOnOptions, maintenanceAddOns, bookingPolicy,
-  promo, cardAuthUrl, cardAuthText,
+  promo, cardAuthUrl, cardAuthText, turnstileSiteKey, square, consentText, consentVersion, howHeardOptions,
 } from '../data/booking';
 
 const cfg = {
@@ -27,6 +27,9 @@ const cfg = {
   zips: serviceZips,
   phone: biz.phone,
   promo,
+  turnstile: turnstileSiteKey,
+  square,
+  consent: { version: consentVersion, texts: consentText.texts, marketing: consentText.marketing, terms: consentText.terms, card_on_file: cardAuthText },
 };
 ---
 <Base
@@ -34,7 +37,7 @@ const cfg = {
   description="Book a mobile or drop-off car detail in Garland, Richardson, Plano and nearby. Pick your vehicle, package and a weekend time. No deposit, pay when it's done."
   noindex
 >
-  <div class="bk-draft" role="note"><b>Draft preview</b> Not live yet. Times follow the booking rules (Sat &amp; Sun, 8 am–6 pm) until the CRM calendar is connected. Nothing is booked or charged.</div>
+  <div class="bk-draft" role="note"><b>Draft preview</b> Not linked from the site yet. Times come from the CRM, and bookings made here go into the CRM as real leads (Square card form is in sandbox mode).</div>
 
   <section class="bk-hero">
     <div class="slashes" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -107,7 +110,7 @@ const cfg = {
               <div class="bk-field"><label for="fLast">Last name</label><input id="fLast" name="last" autocomplete="family-name" required /></div>
             </div>
             <div class="bk-row">
-              <div class="bk-field"><label for="fPhone">Mobile phone</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(214) 555-0123" required /></div>
+              <div class="bk-field"><label for="fPhone">Mobile phone</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(214) 555-0123" required /><small class="bk-hint" style="margin:0">We'll text your estimate and updates here if you tick the box on the last step.</small></div>
               <div class="bk-field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required /></div>
             </div>
 
@@ -165,6 +168,11 @@ const cfg = {
               </div>
               <p class="bk-msg warn" id="photoMsg" aria-live="polite"></p>
             </div>
+            <div class="bk-field">
+              <label for="fHeard">How did you hear about us? <span class="opt">optional</span></label>
+              <select id="fHeard" name="howHeard"><option value="">Choose one</option>{howHeardOptions.map((o) => <option>{o}</option>)}</select>
+            </div>
+            <div class="bk-hp" aria-hidden="true"><label>Website <input name="website_url" tabindex="-1" autocomplete="off" /></label></div>
             <label class="bk-check"><input type="checkbox" name="photoOptOut" /><span>Please don't use before/after photos of my car</span></label>
           </section>
 
@@ -175,11 +183,12 @@ const cfg = {
 
             <h3 class="bk-h3">Card on file</h3>
             <p class="bk-sub">Saved securely with Square to hold your time. We never see or store your card number. <b>Nothing is charged today.</b></p>
-            <div class="bk-card" aria-label="Card form preview">
-              <div class="bk-card-mock">
+            <div class="bk-card">
+              <div id="sqCard"></div>
+              <div class="bk-card-mock" id="sqMock" aria-hidden="true">
                 <span>Card number</span><span>MM / YY</span><span>CVV</span><span>ZIP</span>
               </div>
-              <p>Draft: Square's secure card form (Web Payments SDK) goes here once it's connected. Apple Pay and Google Pay can show here too.</p>
+              <p id="sqNote">{square.appId ? 'Loading the secure card form…' : 'Card form is off: no Square app ID is set in src/data/booking.ts.'}</p>
             </div>
             <label class="bk-check strong"><input type="checkbox" name="cardAuth" id="fCardAuth" /><span>{cardAuthText} <a href={cardAuthUrl} target="_blank">Read the card-on-file authorization form</a></span></label>
             <p class="bk-msg warn" id="cardMsg" aria-live="polite"></p>
@@ -190,8 +199,16 @@ const cfg = {
                 {bookingPolicy.map(([h, t]) => <><dt>{h}</dt><dd>{t}</dd></>)}
               </dl>
             </details>
-            <label class="bk-check strong"><input type="checkbox" name="agree" id="fAgree" /><span>I agree to the booking policy, the <a href="/terms/" target="_blank">Terms</a> and the <a href="/privacy/" target="_blank">Privacy Policy</a>, and to get booking texts (reply STOP to opt out).</span></label>
+            <label class="bk-check strong"><input type="checkbox" name="agree" id="fAgree" /><span>I agree to the booking policy, the <a href="/terms/" target="_blank">Terms &amp; Conditions</a> and the <a href="/privacy/" target="_blank">Privacy Policy</a>.</span></label>
             <p class="bk-msg warn" id="agreeMsg" aria-live="polite"></p>
+
+            <h3 class="bk-h3">How we keep in touch <span class="opt">optional</span></h3>
+            <p class="bk-sub" style="margin-bottom:0">Not needed to book. Without text consent we send your estimate and updates by email.</p>
+            <label class="bk-check"><input type="checkbox" name="consentTexts" id="fTexts" /><span>{consentText.texts}</span></label>
+            <label class="bk-check"><input type="checkbox" name="consentMarketing" id="fMarketing" /><span>{consentText.marketing}</span></label>
+
+            <div id="ts" class="bk-ts"></div>
+            <p class="bk-msg warn" id="sendMsg" aria-live="polite"></p>
           </section>
 
           <!-- DONE -->
@@ -204,7 +221,7 @@ const cfg = {
               <li id="doneWhere"></li>
               <li><b>Check it, then pay.</b> We walk around the finished car with you before your card is charged.</li>
             </ol>
-            <p class="bk-hint">Draft preview: this is the confirmation screen customers will see. No booking was made.</p>
+            <p class="bk-hint" id="doneDraft" hidden>Draft preview: no booking was saved (the CRM address is off).</p>
             <div class="btns"><a class="btn" href="/">Back to home</a><a class="btn ghost" href={smsHref}>Text us more photos</a></div>
           </section>
 
@@ -506,7 +523,7 @@ const cfg = {
         $('addrFs').hidden = S.where !== 'mobile';
         if (!form.zip2.value && S.zip) form.zip2.value = S.zip;
       }
-      if (n === 4) renderReview();
+      if (n === 4) { renderReview(); initCard(); initTurnstile(); }
       $('back').hidden = n === 0 || n === 5;
       $('bkNav').hidden = n === 5;
       $('next').textContent = n === 4 ? 'Book appointment' : 'Continue';
@@ -533,33 +550,81 @@ const cfg = {
         notes: f.notes.value.trim(),
         photoCount: S.photos.length,
         photoOptOut: f.photoOptOut.checked,
-        consent: { policy: $('fAgree').checked, cardOnFile: $('fCardAuth').checked, texts: true, at: new Date().toISOString() },
+        howHeard: f.howHeard.value || undefined,
+        utm: utm(),
+        website_url: f.website_url.value || undefined, // honeypot: real people leave it empty
+        consent: {
+          policy: $('fAgree').checked, cardOnFile: $('fCardAuth').checked,
+          texts: $('fTexts').checked, marketing: $('fMarketing').checked,
+          wording: { texts: cfg.consent.texts, marketing: cfg.consent.marketing, terms: cfg.consent.terms, card_on_file: cfg.consent.card_on_file },
+          version: cfg.consent.version, pageUrl: location.href, at: new Date().toISOString(),
+        },
         source: 'website',
       };
     }
+    // Ad and campaign IDs: captured on whichever page the visitor landed on (see Base.astro), plus this URL.
+    function utm() {
+      var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'gclid', 'fbclid'], out = {}, saved = {};
+      try { saved = JSON.parse(sessionStorage.getItem('sf_utm') || '{}'); } catch (e) {}
+      var q = new URLSearchParams(location.search);
+      keys.forEach(function (k) { var v = q.get(k) || saved[k]; if (v) out[k] = v.slice(0, 200); });
+      return out;
+    }
+
+    // ----- Square card form + Turnstile (loaded when the customer reaches the review step) -----
+    var SQ = cfg.square, card = null, cardLoading = null, tsId = null;
+    function loadScript(src) {
+      return new Promise(function (ok, fail) { var el = document.createElement('script'); el.src = src; el.async = true; el.onload = ok; el.onerror = fail; document.head.appendChild(el); });
+    }
+    function initCard() {
+      if (!SQ.appId || card || cardLoading) return;
+      cardLoading = loadScript(SQ.env === 'production' ? 'https://web.squarecdn.com/v1/square.js' : 'https://sandbox.web.squarecdn.com/v1/square.js')
+        .then(function () { var pay = SQ.locationId ? Square.payments(SQ.appId, SQ.locationId) : Square.payments(SQ.appId); return pay.card(); })
+        .then(function (c) { return c.attach('#sqCard').then(function () { card = c; $('sqMock').hidden = true; $('sqNote').textContent = 'Your card is saved by Square, not by us.'; }); })
+        .catch(function () { cardLoading = null; $('sqNote').textContent = 'The card form could not load. Please refresh the page, or call or text ' + cfg.phone + '.'; });
+    }
+    function initTurnstile() {
+      if (!cfg.turnstile || tsId !== null) return;
+      loadScript('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit').then(function () {
+        if (tsId === null) tsId = turnstile.render('#ts', { sitekey: cfg.turnstile, appearance: 'interaction-only' });
+      }, function () {});
+    }
+    function turnstileToken() { return cfg.turnstile && window.turnstile && tsId !== null ? turnstile.getResponse(tsId) || '' : ''; }
+    var SEND_ERR = 'Something went wrong sending your request. Please try again, or call or text ' + cfg.phone + '.';
     function finish() {
-      var booking = buildBooking();
-      window.__lastBooking = booking; // handy for checking the draft in the browser console
+      var booking = buildBooking(), msg = $('sendMsg');
+      window.__lastBooking = booking; // handy for checking in the browser console
+      msg.textContent = '';
       if (!R.apiBase) return showDone();
+      if (SQ.appId && !card) { msg.textContent = 'The card form is still loading. Give it a second and try again.'; initCard(); return; }
+      var ts = turnstileToken();
+      if (cfg.turnstile && !ts) { msg.textContent = 'Running a quick spam check. Try again in a moment.'; initTurnstile(); return; }
       var btn = $('next'); btn.disabled = true; btn.textContent = 'Booking…';
-      var fd = new FormData();
-      fd.append('booking', JSON.stringify(booking));
-      S.photos.forEach(function (p) { fd.append('photos', p.file, p.file.name); });
-      // TODO when live: tokenize the card with Square's Web Payments SDK and append fd.append('cardToken', token).
-      fetch(R.apiBase + '/bookings', { method: 'POST', body: fd })
-        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(showDone, function () {
-          btn.disabled = false; btn.textContent = 'Book appointment';
-          $('agreeMsg').textContent = 'Something went wrong and your booking wasn\'t saved. Please try again, or call or text ' + cfg.phone + '.';
-          S.availKey = ''; // re-check times in case this one was just taken
-        });
+      var fail = function (text) {
+        btn.disabled = false; btn.textContent = 'Book appointment'; msg.textContent = text || SEND_ERR;
+        if (window.turnstile && tsId !== null) turnstile.reset(tsId); // tokens are single-use
+        S.availKey = ''; // re-check times in case this one was just taken
+      };
+      (card ? card.tokenize() : Promise.resolve(null)).then(function (t) {
+        if (t && t.status !== 'OK') return fail((t.errors && t.errors[0] && t.errors[0].message) || 'Please check your card details.');
+        var fd = new FormData();
+        fd.append('booking', JSON.stringify(booking));
+        S.photos.forEach(function (p) { fd.append('photos', p.file, p.file.name); });
+        if (t) fd.append('cardToken', t.token);
+        if (ts) fd.append('cf-turnstile-response', ts);
+        return fetch(R.apiBase + '/bookings', { method: 'POST', body: fd })
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (d) { if (!d || !d.ok) throw 0; showDone(d); });
+      }).catch(function () { fail(); });
     }
     function showDone() {
-      var T = totals();
-      $('doneWhen').textContent = fmtDay(S.date, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + fmtTime(S.time) + ' · ' + T.count + (T.count > 1 ? ' vehicles' : ' vehicle') + ' · est. ' + money(T.total);
+      var T = totals(), b = window.__lastBooking, by = b.consent.texts ? 'text' : 'email';
+      $('doneWhen').textContent = 'Thanks, ' + b.customer.first + '. We got your booking for ' + fmtDay(S.date, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + fmtTime(S.time) +
+        ' (' + T.count + (T.count > 1 ? ' vehicles' : ' vehicle') + ', est. ' + money(T.total) + '). We\'ll send your estimate by ' + by + ' shortly.';
       $('doneWhere').innerHTML = S.where === 'mobile'
-        ? '<b>We come to you.</b> Have the car where we can reach it, unlocked or with keys handy. We\'ll text when we\'re on the way.'
-        : '<b>Drop off at our garage.</b> We text the address with your confirmation, then again when your car is ready.';
+        ? '<b>We come to you.</b> Have the car where we can reach it, unlocked or with keys handy. We\'ll let you know by ' + by + ' when we\'re on the way.'
+        : '<b>Drop off at our garage.</b> We send the address with your confirmation, then let you know by ' + by + ' when your car is ready.';
+      $('doneDraft').hidden = !!R.apiBase;
       go(5);
     }
 
@@ -569,6 +634,7 @@ const cfg = {
       if (t.name === 'where') { S.where = t.value; $('zipWrap').hidden = S.where !== 'mobile'; renderSummary(); return; }
       if (t.id === 'fAgree') { $('agreeMsg').textContent = ''; return; }
       if (t.id === 'fCardAuth') { $('cardMsg').textContent = ''; return; }
+      if (t.id === 'fTexts' || t.id === 'fMarketing') return;
       if (t.id === 'fPhotos') { addPhotos(t.files); t.value = ''; return; }
       var f = t.dataset.f; if (!f) return;
       if (f === 'size') v.size = t.value;
@@ -686,7 +752,7 @@ const cfg = {
   /* inputs */
   .bk-field{display:grid;gap:6px;margin-top:14px}
   .bk-field label{font-weight:600;font-size:14.5px}
-  .bk-main input:not([type=radio]):not([type=checkbox]),.bk-main textarea{font:400 16px var(--body);padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  .bk-main input:not([type=radio]):not([type=checkbox]),.bk-main textarea,.bk-main select{font:400 16px var(--body);padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
   .bk-main input:focus,.bk-main textarea:focus{border-color:var(--sky);outline:none}
   .bk-main [aria-invalid="true"]{border-color:var(--coral)!important}
   .bk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
@@ -808,6 +874,10 @@ const cfg = {
   .bk-card-mock span{border:1.5px solid var(--line);border-radius:8px;padding:11px 10px;color:#aaa;font-size:14px;background:#fafafa}
   @media (max-width:520px){.bk-card-mock{grid-template-columns:1fr 1fr}.bk-card-mock span:first-child{grid-column:1/-1}}
   .bk-card p{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+  #sqCard{min-height:0}
+  .bk-ts{margin-top:16px}.bk-ts:empty{margin:0}
+  .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .bk-h3 .opt{font-size:13px}
   .bk-policy{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:0 16px}
   .bk-policy summary{cursor:pointer;padding:13px 0;font-weight:600;list-style:none;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
   .bk-policy summary::-webkit-details-marker{display:none}

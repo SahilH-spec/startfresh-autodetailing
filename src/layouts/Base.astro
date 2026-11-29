@@ -193,6 +193,16 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
 
   <script is:inline define:vars={{ bookLabel: biz.adsBookLabel, callLabel: biz.adsCallLabel }}>
     (function () {
+      // Keep ad/campaign IDs from the landing page for the booking form (sent to the CRM with the booking).
+      try {
+        var q = new URLSearchParams(location.search), keys = ['utm_source', 'utm_medium', 'utm_campaign', 'gclid', 'fbclid'];
+        if (keys.some(function (k) { return q.get(k); })) {
+          var u = {}; keys.forEach(function (k) { if (q.get(k)) u[k] = q.get(k); });
+          sessionStorage.setItem('sf_utm', JSON.stringify(u));
+        }
+      } catch (e) {}
+    })();
+    (function () {
       var btn = document.querySelector('.menu-btn'), menu = document.getElementById('mnav');
       if (btn && menu) {
         var close = function () { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu'); };

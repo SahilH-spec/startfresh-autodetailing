@@ -17,10 +17,10 @@ export const bookingRules = {
   secondVehicleDiscount: 0.1,
   cancelFee: 40,
   visitMinimum: 100,
-  // CRM API base URL, e.g. '/api'. While empty, times are worked out from the rules above
-  // and the Book button shows the confirmation screen without saving anything.
-  apiBase: '',
-  maxPhotos: 6,
+  // CRM public API (startfresh-CRM, docs/WEBSITE_BOOKING.md). Set to '' to run the page offline:
+  // times then come from the rules above and the Book button saves nothing.
+  apiBase: 'https://os.startfreshauto.com/api/public',
+  maxPhotos: 5,
   maxPhotoMB: 10,
 } as const;
 
@@ -32,6 +32,29 @@ export const promo: { label: string; amount: number; service: 'full'; endsOn: st
   service: 'full',
   endsOn: '2026-12-31',
 };
+
+// Cloudflare Turnstile spam check (widget "Booking page", hostname startfreshauto.com). Site key is public.
+export const turnstileSiteKey = '0x4AAAAAAGYzaG_vOxCOBx4Q';
+
+// Square Web Payments SDK: tokenizes the card in the browser; the CRM saves it on file. Same Square app
+// as the CRM ("Start Fresh CRM"). For launch, switch env to 'production' and use the Production
+// Application ID; the location is Start Fresh Auto, Garland. Leave appId '' to hide the card form.
+export const square = {
+  env: 'sandbox' as 'sandbox' | 'production',
+  appId: 'sandbox-sq0idb-EpXnD-5LwpK4PagigYB3Vg',
+  locationId: '', // sandbox: optional for saving cards; production: 'LPJ7BN58FR9GA'
+};
+
+// Consent wording (chat's L4 copy, CRM seed/app.json). The page shows these exact words and sends them
+// with the booking, so the CRM stores what the customer actually saw. Bump the version when wording changes.
+export const consentVersion = 'website-booking-2026-11-30';
+export const consentText = {
+  texts: 'Text me about this booking (estimate, confirmation, reminders, arrival updates and invoice) from Start Fresh Auto Detailing. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.',
+  marketing: "Send me occasional review requests, offers and service reminders from Start Fresh Auto Detailing by text and email. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out. Consent isn't required to book.",
+  terms: 'I agree to the booking policy, the Terms & Conditions (startfreshauto.com/terms) and the Privacy Policy (startfreshauto.com/privacy).',
+};
+
+export const howHeardOptions = ['Google', 'Facebook', 'Instagram', 'Nextdoor', 'Friend or family', 'Saw our vehicle', 'Flyer or card', 'Other'];
 
 // Card-on-file authorization form (Square). Replace with the real form link when it's ready.
 export const cardAuthUrl = '/card-authorization-draft/';
@@ -170,5 +193,5 @@ export const bookingPolicy: [string, string][] = [
   ['Your vehicle', "Please remove valuables. We inspect and photograph the vehicle before starting and aren't responsible for pre-existing damage or conditions. Some stains, odors and scratches can't be fully removed; we'll tell you first."],
   ['Our promise', "Missed something? Tell us within 48 hours and we'll fix it free. Report any damage within 24 hours with photos. We may stop a job for safety, biohazards or abuse."],
   ['Photos', 'We may use before/after photos (no plates or faces) unless you opt out.'],
-  ['Privacy & texts', 'We use your info only to schedule, perform and follow up on your service, and we never sell it. Booking texts: reply STOP to opt out.'],
+  ['Privacy & texts', "We use your info only to schedule, perform and follow up on your service, and we never sell it. We text you only if you tick the box for it; otherwise we use email. Reply STOP to opt out."],
 ];
