@@ -26,12 +26,12 @@ const faqItems = [
 ---
 <Base
   title="Locations: Mobile Detailing & Drop-Off in Garland, TX | Start Fresh"
-  description={`Mobile car detailing within about 30 minutes of Garland (Richardson, Plano, Rowlett, Sachse, Wylie and nearby), or drop off at our Garland garage. Weekends, 8 am to 6 pm.`}
+  description={`Mobile car detailing within about 30 minutes of Garland (Richardson, Plano, Rowlett, Sachse, Wylie and nearby), or drop off at our Garland garage (${biz.dropOffShort}).`}
   crumbs={crumbs}
   schema={[faqSchema(faqItems)]}
 >
   <PageHero kicker="Locations" title="We come to you, or you drop it off" crumbs={crumbs}>
-    <p>Two ways to get a detail, same packages and prices: mobile at your home or work within about 30 minutes of Garland, or drop-off at our garage in Garland. {biz.hours}.</p>
+    <p>Two ways to get a detail, same packages and prices: mobile at your home or work within about 30 minutes of Garland, or drop-off at our garage in Garland ({biz.dropOffShort}).</p>
     <div class="btns"><BookBtn /><a class="btn light" href={smsHref}>Text us your ZIP</a></div>
   </PageHero>
 
@@ -100,7 +100,7 @@ const faqItems = [
       <div class="sec-head">
         <span class="eyebrow">Drop-off · Garland garage</span>
         <h2>Drop it off. Pick it up fresh.</h2>
-        <p>No driveway? HOA rules? Rather not be home? Drop your car off on a Saturday or Sunday, 8 am to 6 pm, and we'll text you when it's ready.</p>
+        <p>No driveway? HOA rules? Rather not be home? Drop your car off ({biz.dropOffWindow}) and we'll text you when it's ready.</p>
       </div>
       <div class="steps3 steps4">
         {dropOff.steps.map((s, i) => <div class="step"><b>{i + 1}</b><h3>{s.h}</h3><p>{s.p}</p></div>)}
