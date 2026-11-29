@@ -11,4 +11,8 @@
 /contact              /book/#text     301
 /interior             /interior-detailing/ 301
 /exterior             /exterior-detailing/ 301
-/areas                /service-areas/ 301
+/areas                /locations/ 301
+/service-areas/       /locations/ 301
+/service-areas        /locations/ 301
+/drop-off/            /locations/#drop-off 301
+/drop-off             /locations/#drop-off 301

@@ -29,10 +29,7 @@ const nav = [
   { href: '/services/', label: 'Services' },
   { href: '/pricing/', label: 'Pricing' },
   { href: '/maintenance-plans/', label: 'Monthly Plans' },
-  { href: '/drop-off/', label: 'Drop-off' },
   { href: '/gallery/', label: 'Our Work' },
-  { href: '/service-areas/', label: 'Service Area' },
-  { href: '/faq/', label: 'FAQ' },
 ];
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 
@@ -129,9 +126,6 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
     </div>
     <nav class="mnav" id="mnav" aria-label="Mobile">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-      <a href="/about/">About</a>
-      <a href="/gift-cards/">Gift cards</a>
-      <a href="/blog/">Learn about detailing</a>
       <a href={telHref}>Call {biz.phone}</a>
       <a href={smsHref}>Text {biz.phone}</a>
       <a class="btn" href={biz.bookUrl} target="_blank" rel="noopener">Book Now</a>
@@ -161,12 +155,12 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
           <li><a href="/exterior-detailing/">Exterior + Clay + Sealant</a></li>
           <li><a href="/maintenance-plans/">Monthly Plans</a></li>
           <li><a href="/mobile-detailing/">How mobile works</a></li>
-          <li><a href="/drop-off/">Drop-off detailing</a></li>
+          <li><a href="/locations/#drop-off">Drop-off detailing</a></li>
         </ul></div>
         <div><h3>Company</h3><ul>
           <li><a href="/pricing/">Pricing</a></li>
           <li><a href="/gallery/">Our Work</a></li>
-          <li><a href="/service-areas/">Service Area</a></li>
+          <li><a href="/locations/">Locations</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/faq/">FAQ</a></li>
           <li><a href="/blog/">Learn about detailing</a></li>

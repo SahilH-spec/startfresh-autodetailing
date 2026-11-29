@@ -1,0 +1,144 @@
+---
+// Locations: mobile service area + drop-off at the Garland garage, on one page.
+// Replaces /service-areas/ and /drop-off/ (both 301 here, see public/_redirects).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import CheckList from '../components/CheckList.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WorkPhoto from '../components/WorkPhoto.astro';
+import PriceTable from '../components/PriceTable.astro';
+import { biz, smsHref, areas, onSiteNeeds, dropOff, faqs } from '../data/business';
+import { photos } from '../data/photos';
+import { faqSchema } from '../data/schema';
+
+const crumbs = [{ name: 'Locations', href: '/locations/' }];
+const faqItems = [
+  faqs.where,
+  faqs.hours,
+  { q: 'Do you charge for travel?', a: 'Not within about 30 minutes of Garland. Farther out, ask us and we will quote a travel fee if we can fit you in. Monthly plans outside the 30-minute area are +$20/month for 1 visit or +$40/month for 2.' },
+  { q: 'Is drop-off the same price as mobile?', a: 'Yes. Same packages, same prices, and no travel fee.' },
+  faqs.garage,
+  { q: 'Can I wait while you work?', a: 'Drop-off is drop-off only. Most details take 1.5–4 hours, and we text you when the car is ready.' },
+  faqs.minimum,
+];
+---
+<Base
+  title="Locations: Mobile Detailing & Drop-Off in Garland, TX | Start Fresh"
+  description={`Mobile car detailing within about 30 minutes of Garland (Richardson, Plano, Rowlett, Sachse, Wylie and nearby), or drop off at our Garland garage. Weekends, 8 am to 6 pm.`}
+  crumbs={crumbs}
+  schema={[faqSchema(faqItems)]}
+>
+  <PageHero kicker="Locations" title="We come to you, or you drop it off" crumbs={crumbs}>
+    <p>Two ways to get a detail, same packages and prices: mobile at your home or work within about 30 minutes of Garland, or drop-off at our garage in Garland. {biz.hours}.</p>
+    <div class="btns"><BookBtn /><a class="btn light" href={smsHref}>Text us your ZIP</a></div>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="ways">
+        <a class="way" href="#mobile">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span>
+          <h3>Mobile: we come to you</h3>
+          <p>Your driveway, garage or a private lot you're allowed to use. No travel fee within about 30 minutes of Garland.</p>
+          <span class="go">Cities we cover →</span>
+        </a>
+        <a class="way" href="#drop-off">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M7 17h10"/></svg></span>
+          <h3>Drop-off in Garland</h3>
+          <p>Leave the car at our garage, {biz.dropOffShort}. No driveway needed, no travel fee from anywhere.</p>
+          <span class="go">How drop-off works →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE -->
+  <section class="sec white" id="mobile">
+    <div class="wrap split top-align">
+      <div>
+        <span class="eyebrow">Mobile service area</span>
+        <h2 class="h2">No travel fee within about 30 minutes</h2>
+        <ul class="towns">
+          {areas.core.map((t) => <li>{t}</li>)}
+          {areas.partial.map((t) => <li class="part">Parts of {t}</li>)}
+        </ul>
+        <p class="lede">That covers most of Garland, Richardson, Plano, Rowlett, Sachse and Wylie, plus the nearer parts of Mesquite and East Dallas such as Lake Highlands and the White Rock area. Not sure about your street? <a href={smsHref}>Text us your ZIP</a> or try the quick check on the <a href="/book/#text">booking page</a>.</p>
+      </div>
+      <div class="panel">
+        <h3>Hours</h3>
+        <p>{biz.hours}. Weekday times are coming later.</p>
+        <h3>Minimum</h3>
+        <p>${biz.visitMinimum} for any single visit, wherever you are.</p>
+        <h3>Farther out?</h3>
+        <p style="margin:0">Ask us. We'll quote a travel fee if we can fit you in, or <a href="#drop-off">drop it off in Garland</a> with no travel fee.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split top-align">
+      <div>
+        <span class="eyebrow">At your home or work</span>
+        <h2 class="h2">What we need on site</h2>
+        <CheckList items={onSiteNeeds} />
+        <p>We keep wash water off streets and out of storm drains, and we leave your driveway as clean as we found it.</p>
+      </div>
+      <div>
+        <h3 style="font-size:17px;margin-bottom:8px">Apartments, HOAs and gated communities</h3>
+        <p>Many communities around Plano and Richardson have rules about car care in parking areas. If yours needs approval, please get it before the appointment. A garage or a private spot you're allowed to use works well. We never work on a street or sidewalk. No good spot? <a href="#drop-off">Drop-off</a> is the easy option.</p>
+        <h3 style="font-size:17px;margin:18px 0 8px">Workplaces</h3>
+        <p>We can detail your car in your workplace lot if the property allows it. Two or more cars at the same address on the same day? The second vehicle is 10% off.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DROP-OFF -->
+  <section class="sec white" id="drop-off">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Drop-off · Garland garage</span>
+        <h2>Drop it off. Pick it up fresh.</h2>
+        <p>No driveway? HOA rules? Rather not be home? Drop your car off on a Saturday or Sunday, 8 am to 6 pm, and we'll text you when it's ready.</p>
+      </div>
+      <div class="steps3 steps4">
+        {dropOff.steps.map((s, i) => <div class="step"><b>{i + 1}</b><h3>{s.h}</h3><p>{s.p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split top-align">
+      <div>
+        <span class="eyebrow">Why drop off</span>
+        <h2 class="h2">When mobile isn't the easy option</h2>
+        <CheckList items={dropOff.why} />
+        <p>Once you book, we confirm by text and send you the drop-off address and time. It's drop-off only, so plan to leave the car with us.</p>
+        <p class="muted" style="font-size:14.5px">Please take valuables out of the car before you drop it off. Anything we find is bagged and left in the vehicle.</p>
+      </div>
+      <div class="photo"><WorkPhoto photo={photos.tesla} widths={[480, 680]} sizes="(max-width: 860px) 100vw, 520px" /></div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Prices</span>
+        <h2>Same prices either way</h2>
+        <p>Every package is available mobile or drop-off. <a href="/pricing/#add-ons">See add-ons and ways to save</a>.</p>
+      </div>
+      <PriceTable caption="Detailing prices by vehicle size, mobile or drop-off" />
+      <p class="tbl-note">${biz.visitMinimum} minimum per visit. No travel fee for drop-off, or for mobile within about 30 minutes of Garland.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Questions</span><h2>Locations FAQ</h2></div>
+      <FaqList items={faqItems} />
+    </div>
+  </section>
+
+  <CtaBand title="Book mobile or drop-off" text={`Book online and choose mobile or drop-off, or text ${biz.phone} with your ZIP, vehicle and 2–3 photos.`} />
+</Base>
