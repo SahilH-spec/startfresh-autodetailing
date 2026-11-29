@@ -34,3 +34,11 @@ npm run build    # outputs ./dist
 **Cloudflare Workers (static assets):** `wrangler.jsonc` is included, so run `npm run deploy`, or connect the repo under Workers & Pages → Create → Import a repository.
 
 Set the `www` → apex redirect with a Cloudflare Redirect Rule (dashboard), not in `_redirects`.
+
+## Draft: custom booking page (not live)
+
+`/book-draft/` (with `/card-authorization-draft/`) is the custom booking flow that will replace Square booking. Both are noindex, left out of the sitemap and not linked from the site.
+
+- Services, prices, durations, add-ons, rules and the current promo live in **`src/data/booking.ts`**.
+- Planned backend: a CRM API on Cloudflare (D1 database + Google Calendar sync) for open times and saving bookings. Square is used only to save the card on file and take payment. The expected API endpoints are listed at the top of `src/pages/book-draft.astro`.
+- Until `apiBase` is set in `booking.ts`, times come from the rules (Sat & Sun, 8 am–6 pm, 30-minute steps, 12 hours' notice, 60 days ahead) and the Book button just shows the confirmation screen.

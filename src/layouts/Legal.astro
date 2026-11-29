@@ -1,11 +1,11 @@
 ---
 import Base from './Base.astro';
 import PageHero from '../components/PageHero.astro';
-interface Props { title: string; description: string; h1: string; intro: string; path: string; toc: [string, string][]; updated: string }
-const { title, description, h1, intro, path, toc, updated } = Astro.props;
+interface Props { title: string; description: string; h1: string; intro: string; path: string; toc: [string, string][]; updated: string; noindex?: boolean }
+const { title, description, h1, intro, path, toc, updated, noindex = false } = Astro.props;
 const crumbs = [{ name: h1, href: path }];
 ---
-<Base title={title} description={description} crumbs={crumbs}>
+<Base title={title} description={description} crumbs={crumbs} noindex={noindex}>
   <PageHero kicker="Legal" title={h1} crumbs={crumbs}><p>{intro}</p></PageHero>
   <div class="wrap legal">
     <aside class="toc" aria-label="On this page">

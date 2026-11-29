@@ -1,13 +1,20 @@
 ---
 // DRAFT custom booking page. Not linked from anywhere, noindex, left out of the sitemap.
-// Mirrors every field in the Square booking flow (location type, service, vehicle size,
-// pet hair, add-ons, extra vehicles, date/time, contact, address, notes, card on file, policy).
-// Times and the card form are previews until the page is connected to Square (see README).
+// Same fields as the old Square booking flow (location type, service, vehicle size, pet hair,
+// add-ons, extra vehicles, date/time, contact, address, notes, card on file, policy) plus photos.
+// Planned backend: the CRM API (Cloudflare D1 + Google Calendar sync) checks availability and saves
+// the booking; Square only saves the card on file. Set bookingRules.apiBase once the API exists.
+// Expected endpoints:
+//   GET  {apiBase}/availability?from=YYYY-MM-DD&to=YYYY-MM-DD&minutes=N&where=mobile|dropoff
+//        -> { "2026-12-05": [480, 510, ...] }   (open start times, minutes after midnight, Central)
+//   POST {apiBase}/bookings  multipart: booking (JSON, see buildBooking below) + photos[]
+//        -> { id, ok }   (card is tokenized in the browser by Square's Web Payments SDK first)
 import Base from '../layouts/Base.astro';
 import { biz, telHref, smsHref } from '../data/business';
 import { serviceZips } from '../data/zips';
 import {
   bookingRules, bookingSizes, services, petHairOptions, addOnOptions, maintenanceAddOns, bookingPolicy,
+  promo, cardAuthUrl, cardAuthText,
 } from '../data/booking';
 
 const cfg = {
@@ -19,6 +26,7 @@ const cfg = {
   maint: maintenanceAddOns,
   zips: serviceZips,
   phone: biz.phone,
+  promo,
 };
 ---
 <Base
@@ -26,7 +34,7 @@ const cfg = {
   description="Book a mobile or drop-off car detail in Garland, Richardson, Plano and nearby. Pick your vehicle, package and a weekend time. No deposit, pay when it's done."
   noindex
 >
-  <div class="bk-draft" role="note"><b>Draft preview</b> Not live yet. Times shown follow your Square rules; nothing is booked or charged.</div>
+  <div class="bk-draft" role="note"><b>Draft preview</b> Not live yet. Times follow the booking rules (Sat &amp; Sun, 8 am–6 pm) until the CRM calendar is connected. Nothing is booked or charged.</div>
 
   <section class="bk-hero">
     <div class="slashes" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -145,9 +153,17 @@ const cfg = {
               <label for="fNotes">Anything we should know? <span class="opt">optional</span></label>
               <textarea id="fNotes" name="notes" rows="3" placeholder="Stains, smells, car seats, gate code, best place to park…"></textarea>
             </div>
-            <div class="bk-photo-tip">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              <p>After booking, text 2–3 photos (inside and out) to <a href={smsHref}>{biz.phone}</a> so we can lock in your price before the day.</p>
+            <div class="bk-field">
+              <span class="bk-lbl">Photos of your car <span class="opt">optional, recommended</span></span>
+              <p class="bk-hint" style="margin:0 0 6px">Add 2–4 photos (inside and out) and we'll confirm your final price by text before the day. No photos? We confirm it on site before we start.</p>
+              <div class="bk-photos" id="photos">
+                <label class="bk-photo-add">
+                  <input type="file" id="fPhotos" accept="image/*" multiple />
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  <span>Add photos</span>
+                </label>
+              </div>
+              <p class="bk-msg warn" id="photoMsg" aria-live="polite"></p>
             </div>
             <label class="bk-check"><input type="checkbox" name="photoOptOut" /><span>Please don't use before/after photos of my car</span></label>
           </section>
@@ -158,13 +174,15 @@ const cfg = {
             <div class="bk-review" id="review"></div>
 
             <h3 class="bk-h3">Card on file</h3>
-            <p class="bk-sub">Saved securely by Square to hold your time. <b>Nothing is charged today.</b></p>
+            <p class="bk-sub">Saved securely with Square to hold your time. We never see or store your card number. <b>Nothing is charged today.</b></p>
             <div class="bk-card" aria-label="Card form preview">
               <div class="bk-card-mock">
                 <span>Card number</span><span>MM / YY</span><span>CVV</span><span>ZIP</span>
               </div>
-              <p>Draft: Square's secure card form goes here once the page is connected. Apple Pay and Google Pay can show here too.</p>
+              <p>Draft: Square's secure card form (Web Payments SDK) goes here once it's connected. Apple Pay and Google Pay can show here too.</p>
             </div>
+            <label class="bk-check strong"><input type="checkbox" name="cardAuth" id="fCardAuth" /><span>{cardAuthText} <a href={cardAuthUrl} target="_blank">Read the card-on-file authorization form</a></span></label>
+            <p class="bk-msg warn" id="cardMsg" aria-live="polite"></p>
 
             <details class="bk-policy">
               <summary>Booking policy <span>Cancellations, weather, pricing, payment</span></summary>
@@ -182,12 +200,12 @@ const cfg = {
             <h2>You're booked!</h2>
             <p class="bk-sub" id="doneWhen"></p>
             <ol class="bk-next">
-              <li><b>We text you to confirm.</b> Usually within minutes during the day, with your final price.</li>
+              <li><b>We confirm your final price.</b> From your photos by text before the day, or on site before we start if you didn't send any.</li>
               <li id="doneWhere"></li>
               <li><b>Check it, then pay.</b> We walk around the finished car with you before your card is charged.</li>
             </ol>
             <p class="bk-hint">Draft preview: this is the confirmation screen customers will see. No booking was made.</p>
-            <div class="btns"><a class="btn" href="/">Back to home</a><a class="btn ghost" href={smsHref}>Text us photos</a></div>
+            <div class="btns"><a class="btn" href="/">Back to home</a><a class="btn ghost" href={smsHref}>Text us more photos</a></div>
           </section>
 
           <div class="bk-nav" id="bkNav">
@@ -226,7 +244,7 @@ const cfg = {
     };
 
     var newVehicle = function () { return { size: '', ymm: '', service: '', pet: 0, addOns: [], planOk: false }; };
-    var S = { step: 0, where: 'mobile', zip: '', vehicles: [newVehicle()], edit: 0, date: '', time: null, weeks: 4 };
+    var S = { step: 0, where: 'mobile', zip: '', vehicles: [newVehicle()], edit: 0, date: '', time: null, weeks: 4, photos: [], avail: {}, availKey: '' };
 
     // ----- pricing -----
     function vehicleLines(v) {
@@ -244,7 +262,10 @@ const cfg = {
       var top = valid.reduce(function (m, x) { return Math.max(m, x.total); }, 0);
       var disc = valid.length > 1 ? (sub - top) * R.secondVehicleDiscount : 0;
       var minutes = valid.reduce(function (t, x) { return t + x.minutes; }, 0) + Math.max(0, valid.length - 1) * 30;
-      return { priced: priced, sub: sub, disc: disc, total: sub - disc, minutes: minutes, count: valid.length };
+      // Promo: once per booking, on the highest-priced matching vehicle, while it's running.
+      var P = cfg.promo, promoOff = 0;
+      if (P && isoOf(nowCT()) <= P.endsOn && S.vehicles.some(function (v, i) { return v.service === P.service && priced[i]; })) promoOff = P.amount;
+      return { priced: priced, sub: sub, disc: disc, promo: promoOff, total: Math.max(0, sub - disc - promoOff), minutes: minutes, count: valid.length };
     }
 
     // ----- dates (all in Central time, as wall-clock UTC numbers) -----
@@ -266,11 +287,23 @@ const cfg = {
       }
       return out;
     }
-    function slotsFor(iso, dur) {
+    // Open start times from the booking rules (used until the CRM API is connected).
+    function ruleSlots(iso, dur) {
       var earliest = nowCT() + R.minLeadHours * 36e5, base = dayMs(iso), out = [];
       for (var m = R.openMin; m + dur <= R.closeMin; m += R.stepMin) if (base + m * 6e4 >= earliest) out.push(m);
       return out;
     }
+    // Loads open times for every bookable day. With the CRM API, it checks Google Calendar + D1 bookings;
+    // the rules are still applied on top so the page never offers a time outside business hours.
+    function loadAvail(dur) {
+      var days = openDays(), key = dur + '|' + S.where;
+      if (S.availKey === key) return Promise.resolve(S.avail);
+      var done = function (map) { S.avail = {}; days.forEach(function (d) { var rs = ruleSlots(d, dur); S.avail[d] = map ? (map[d] || []).filter(function (m) { return rs.indexOf(m) > -1; }) : rs; }); S.availKey = key; return S.avail; };
+      if (!R.apiBase) return Promise.resolve(done(null));
+      var q = '?from=' + days[0] + '&to=' + days[days.length - 1] + '&minutes=' + dur + '&where=' + S.where;
+      return fetch(R.apiBase + '/availability' + q).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(done);
+    }
+    function slotsFor(iso) { return S.avail[iso] || []; }
 
     // ----- render: step 2 vehicles -----
     function renderVehicles() {
@@ -341,10 +374,16 @@ const cfg = {
 
     // ----- render: step 3 date/time -----
     function renderDays() {
-      var days = openDays(), shown = days.slice(0, S.weeks * 2), html = '';
       var dur = totals().minutes || 60;
+      $('days').innerHTML = '<p class="bk-empty">Checking the calendar…</p>';
+      loadAvail(dur).then(function () { drawDays(dur); }, function () {
+        $('days').innerHTML = '<p class="bk-empty">We couldn\'t load open times. Please try again, or call or text ' + cfg.phone + '.</p>';
+      });
+    }
+    function drawDays(dur) {
+      var days = openDays(), shown = days.slice(0, S.weeks * 2), html = '';
       shown.forEach(function (iso) {
-        var n = slotsFor(iso, dur).length;
+        var n = slotsFor(iso).length;
         html += '<button type="button" class="bk-day' + (S.date === iso ? ' on' : '') + '" data-day="' + iso + '"' + (n ? '' : ' disabled') + '>' +
           '<small>' + fmtDay(iso, { weekday: 'short' }) + '</small><b>' + fmtDay(iso, { day: 'numeric' }) + '</b><small>' + fmtDay(iso, { month: 'short' }) + '</small>' +
           '<em>' + (n ? n + ' times' : 'Full') + '</em></button>';
@@ -357,7 +396,7 @@ const cfg = {
     function renderSlots() {
       var host = $('slots');
       if (!S.date) { host.innerHTML = '<p class="bk-empty">Choose a day to see open times.</p>'; return; }
-      var list = slotsFor(S.date, totals().minutes || 60);
+      var list = slotsFor(S.date);
       if (S.time !== null && list.indexOf(S.time) < 0) S.time = null;
       var groups = [['Morning', list.filter(function (m) { return m < 720; })], ['Afternoon', list.filter(function (m) { return m >= 720; })]];
       var html = '<h3 class="bk-h3">' + fmtDay(S.date, { weekday: 'long', month: 'long', day: 'numeric' }) + '</h3>';
@@ -385,9 +424,10 @@ const cfg = {
         html += '</div>';
       });
       if (T.disc) html += '<div class="bk-line save"><span>Extra vehicle 10% off</span><span>−' + money(T.disc) + '</span></div>';
+      if (T.promo) html += '<div class="bk-line save"><span>' + esc(cfg.promo.label) + '</span><span>−' + money(T.promo) + '</span></div>';
       html += '<div class="bk-line total"><span>Estimated total</span><span>' + money(T.total) + '</span></div>';
       if (S.where === 'mobile' && S.zip.length === 5 && !zipSet.has(S.zip)) html += '<p class="bk-fine">Travel fee may apply outside our 30-minute area ($20–$40). We confirm it by text first.</p>';
-      html += '<p class="bk-fine">Due after the job, once you\'ve checked the car. Nothing charged today.' + (forReview ? ' Final price confirmed by text before your appointment.' : '') + '</p>';
+      html += '<p class="bk-fine">Due after the job, once you\'ve checked the car. Nothing charged today.' + (forReview ? ' Final price confirmed from your photos, or on site before we start.' : '') + '</p>';
       return html;
     }
     function renderSummary() {
@@ -399,6 +439,7 @@ const cfg = {
       html += '<div class="bk-rv-who"><b>' + esc(f.first.value + ' ' + f.last.value) + '</b><span>' + esc(f.phone.value) + ' · ' + esc(f.email.value) + '</span>';
       if (S.where === 'mobile') html += '<span>' + esc([f.addr.value, f.unit.value, f.city.value, f.zip2.value].filter(Boolean).join(', ')) + '</span><span>' + esc(f.parking.value) + ' · HOA: ' + esc(f.hoa.value) + ' · Water/power: ' + esc(f.utils.value) + '</span>';
       if (f.notes.value.trim()) html += '<span>Notes: ' + esc(f.notes.value.trim()) + '</span>';
+      html += '<span>' + (S.photos.length ? S.photos.length + ' photo' + (S.photos.length > 1 ? 's' : '') + ' attached' : 'No photos: price confirmed on site') + '</span>';
       html += '</div><div class="bk-rv-edit"><button type="button" data-go="1">Change vehicle</button><button type="button" data-go="2">Change time</button><button type="button" data-go="3">Change details</button></div>';
       $('review').innerHTML = html;
     }
@@ -443,7 +484,10 @@ const cfg = {
           if (!/^\d{5}$/.test(f.zip2.value)) flag(f.zip2, '5-digit ZIP.');
         }
       }
-      if (step === 4 && !$('fAgree').checked) { $('agreeMsg').textContent = 'Please agree to the booking policy to continue.'; bad = $('fAgree'); }
+      if (step === 4) {
+        if (!$('fCardAuth').checked) { $('cardMsg').textContent = 'Please authorize the card on file to hold your time.'; bad = $('fCardAuth'); }
+        if (!$('fAgree').checked) { $('agreeMsg').textContent = 'Please agree to the booking policy to continue.'; bad = bad || $('fAgree'); }
+      }
       if (bad) { (bad.focus && bad.tabIndex >= 0 ? bad : bad.querySelector('input,button') || bad).focus({ preventScroll: true }); bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       return !bad;
     }
@@ -471,7 +515,46 @@ const cfg = {
       var top = document.querySelector('.bk-progress').getBoundingClientRect().top + scrollY - 76;
       if (scrollY > top) scrollTo({ top: top, behavior: 'smooth' });
     }
+    // Booking record sent to the CRM. Prices are recalculated on the server; these are for checking.
+    function buildBooking() {
+      var f = form, T = totals();
+      return {
+        where: S.where,
+        date: S.date, startMinutes: S.time, durationMinutes: T.minutes, timezone: R.timezone,
+        customer: { first: f.first.value.trim(), last: f.last.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim() },
+        address: S.where === 'mobile' ? { line1: f.addr.value.trim(), line2: f.unit.value.trim(), city: f.city.value.trim(), zip: f.zip2.value, inServiceArea: zipSet.has(f.zip2.value) } : null,
+        site: S.where === 'mobile' ? { parking: f.parking.value, hoa: f.hoa.value, waterPower: f.utils.value } : null,
+        vehicles: S.vehicles.map(function (v) {
+          var s = svc(v.service), list = s.addOns === 'maintenance' ? cfg.maint : cfg.addOns;
+          return { description: v.ymm.trim(), size: v.size, service: v.service, petHair: s.petHair && v.pet ? cfg.pet[v.pet].name.toLowerCase() : null,
+            addOns: v.addOns.map(function (i) { return list[i].name; }), planMember: v.service === 'maintenance' ? v.planOk : undefined };
+        }),
+        estimate: { subtotal: T.sub, multiVehicleDiscount: Math.round(T.disc * 100) / 100, promo: T.promo ? { label: cfg.promo.label, amount: T.promo } : null, total: Math.round(T.total * 100) / 100 },
+        notes: f.notes.value.trim(),
+        photoCount: S.photos.length,
+        photoOptOut: f.photoOptOut.checked,
+        consent: { policy: $('fAgree').checked, cardOnFile: $('fCardAuth').checked, texts: true, at: new Date().toISOString() },
+        source: 'website',
+      };
+    }
     function finish() {
+      var booking = buildBooking();
+      window.__lastBooking = booking; // handy for checking the draft in the browser console
+      if (!R.apiBase) return showDone();
+      var btn = $('next'); btn.disabled = true; btn.textContent = 'Booking…';
+      var fd = new FormData();
+      fd.append('booking', JSON.stringify(booking));
+      S.photos.forEach(function (p) { fd.append('photos', p.file, p.file.name); });
+      // TODO when live: tokenize the card with Square's Web Payments SDK and append fd.append('cardToken', token).
+      fetch(R.apiBase + '/bookings', { method: 'POST', body: fd })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(showDone, function () {
+          btn.disabled = false; btn.textContent = 'Book appointment';
+          $('agreeMsg').textContent = 'Something went wrong and your booking wasn\'t saved. Please try again, or call or text ' + cfg.phone + '.';
+          S.availKey = ''; // re-check times in case this one was just taken
+        });
+    }
+    function showDone() {
       var T = totals();
       $('doneWhen').textContent = fmtDay(S.date, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + fmtTime(S.time) + ' · ' + T.count + (T.count > 1 ? ' vehicles' : ' vehicle') + ' · est. ' + money(T.total);
       $('doneWhere').innerHTML = S.where === 'mobile'
@@ -485,6 +568,8 @@ const cfg = {
       var t = e.target, v = S.vehicles[S.edit];
       if (t.name === 'where') { S.where = t.value; $('zipWrap').hidden = S.where !== 'mobile'; renderSummary(); return; }
       if (t.id === 'fAgree') { $('agreeMsg').textContent = ''; return; }
+      if (t.id === 'fCardAuth') { $('cardMsg').textContent = ''; return; }
+      if (t.id === 'fPhotos') { addPhotos(t.files); t.value = ''; return; }
       var f = t.dataset.f; if (!f) return;
       if (f === 'size') v.size = t.value;
       if (f === 'service') { v.service = t.value; v.addOns = []; if (!svc(t.value).petHair) v.pet = 0; }
@@ -514,14 +599,38 @@ const cfg = {
       if (b.id === 'addV') { if (!validate(1)) return; S.vehicles.push(newVehicle()); S.edit = S.vehicles.length - 1; renderVehicles(); renderSummary(); return; }
       if (b.dataset.edit) { S.edit = +b.dataset.edit; renderVehicles(); return; }
       if (b.dataset.del) { S.vehicles.splice(+b.dataset.del, 1); S.edit = Math.min(S.edit, S.vehicles.length - 1); renderVehicles(); renderSummary(); return; }
-      if (b.dataset.day) { S.date = b.dataset.day; renderDays(); clearErrs(); var sl = $('slots'); sl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); renderSummary(); return; }
+      if (b.dataset.day) { S.date = b.dataset.day; drawDays(totals().minutes || 60); clearErrs(); var sl = $('slots'); sl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); renderSummary(); return; }
       if (b.dataset.time) { S.time = +b.dataset.time; renderSlots(); clearErrs(); renderSummary(); return; }
       if (b.dataset.go) { go(+b.dataset.go); return; }
+      if (b.dataset.rmphoto) { var ph = S.photos.splice(+b.dataset.rmphoto, 1)[0]; URL.revokeObjectURL(ph.url); renderPhotos(); return; }
       if (b.id === 'moreDays') { S.weeks += 4; renderDays(); return; }
       if (b.id === 'back') { go(S.step - 1); return; }
       if (b.id === 'next') { if (!validate(S.step)) return; if (S.step === 4) finish(); else go(S.step + 1); }
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+    // ----- photos -----
+    function addPhotos(files) {
+      var msg = '';
+      Array.prototype.forEach.call(files, function (file) {
+        if (!/^image\//.test(file.type)) { msg = 'Only photos can be added.'; return; }
+        if (file.size > R.maxPhotoMB * 1048576) { msg = 'Each photo must be under ' + R.maxPhotoMB + ' MB.'; return; }
+        if (S.photos.length >= R.maxPhotos) { msg = 'Up to ' + R.maxPhotos + ' photos.'; return; }
+        S.photos.push({ file: file, url: URL.createObjectURL(file) });
+      });
+      $('photoMsg').textContent = msg;
+      renderPhotos();
+    }
+    function renderPhotos() {
+      var host = $('photos'), add = host.querySelector('.bk-photo-add');
+      host.querySelectorAll('.bk-thumb').forEach(function (t) { t.remove(); });
+      S.photos.forEach(function (p, i) {
+        var d = document.createElement('div'); d.className = 'bk-thumb';
+        d.innerHTML = '<img src="' + p.url + '" alt="Photo ' + (i + 1) + '" /><button type="button" data-rmphoto="' + i + '" aria-label="Remove photo ' + (i + 1) + '">×</button>';
+        host.insertBefore(d, add);
+      });
+      add.hidden = S.photos.length >= R.maxPhotos;
+    }
     $('sumToggle').addEventListener('click', function () {
       var open = $('sum').classList.toggle('open'); this.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
@@ -680,8 +789,14 @@ const cfg = {
   .bk-time:hover{border-color:#bdbdbd}
   .bk-time.on{background:var(--ink);border-color:var(--ink);color:#fff}
 
-  .bk-photo-tip{display:flex;gap:12px;align-items:flex-start;background:var(--sky-soft);color:#0a3d5e;border-radius:12px;padding:12px 14px;margin-top:18px;font-size:14px}
-  .bk-photo-tip svg{flex:none;margin-top:2px}.bk-photo-tip p{margin:0}
+  .bk-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  .bk-thumb,.bk-photo-add{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden}
+  .bk-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .bk-thumb button{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(11,11,11,.75);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+  .bk-photo-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed #c9c9c9;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;background:var(--bg)}
+  .bk-photo-add:hover{border-color:var(--coral);color:var(--coral-d)}
+  .bk-photo-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .bk-photo-add:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
 
   /* review */
   .bk-review{background:var(--bg);border-radius:var(--r);padding:16px 18px}
