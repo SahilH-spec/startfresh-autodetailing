@@ -16,3 +16,8 @@
 /service-areas        /locations/ 301
 /drop-off/            /locations/#drop-off 301
 /drop-off             /locations/#drop-off 301
+# Booking moved from Square to our own page
+/book-draft/          /book/          301
+/book-draft           /book/          301
+/card-authorization-draft/  /card-authorization/  301
+/schedule             /book/          301

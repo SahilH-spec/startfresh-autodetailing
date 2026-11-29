@@ -1,0 +1,50 @@
+---
+// Card-on-file authorization linked from the booking page checkbox (cardAuthUrl in src/data/booking.ts).
+import Legal from '../layouts/Legal.astro';
+import { biz, telHref } from '../data/business';
+import { bookingRules } from '../data/booking';
+const toc: [string, string][] = [
+  ['a1', 'What you authorize'], ['a2', 'When we charge'], ['a3', 'How your card is stored'], ['a4', 'Changes and questions'],
+];
+---
+<Legal
+  title="Card-on-File Authorization | Start Fresh Auto Detailing"
+  description="How Start Fresh Auto Detailing saves and charges the card you add when booking."
+  h1="Card-on-File Authorization"
+  intro="When you book online, you agree to this authorization by ticking the card-on-file box at checkout."
+  path="/card-authorization/"
+  toc={toc}
+  updated="November 30, 2026"
+>
+  <div class="summary">
+    <h2>The short version</h2>
+    <ul>
+      <li>Your card is saved with Square to hold your appointment. Nothing is charged when you book.</li>
+      <li>We charge it after the job, once you've walked through the finished car and approved the final price.</li>
+      <li>A ${bookingRules.cancelFee} fee may be charged for a cancellation within 24 hours or a no-show.</li>
+    </ul>
+  </div>
+
+  <section id="a1"><h2><span>1</span>What you authorize</h2>
+    <p>By ticking the card-on-file box when you book, you (the cardholder) authorize {biz.name} to save the card you enter and to charge it for:</p>
+    <ul>
+      <li>The final price of the service, after you have approved it. We confirm it by text from your photos, or on site before we start if you didn't send photos.</li>
+      <li>Add-ons, condition charges or travel fees you approve before or during the appointment.</li>
+      <li>A ${bookingRules.cancelFee} fee if you cancel less than 24 hours before your appointment or don't show up, as described in our <a href="/terms/#t5">cancellation policy</a>.</li>
+      <li>For monthly plan members, the plan fee billed on the 1st of each month, as described in the <a href="/terms/#t14">plan terms</a>.</li>
+    </ul>
+    <p>You confirm that you are the cardholder or are allowed to use the card.</p>
+  </section>
+
+  <section id="a2"><h2><span>2</span>When we charge</h2>
+    <p>Nothing is charged when you book. For a detail, we charge your card after you've checked the finished car. You can pay another way on the day (another card, Apple Pay, Google Pay or cash), and the saved card is then used only for fees described above.</p>
+  </section>
+
+  <section id="a3"><h2><span>3</span>How your card is stored</h2>
+    <p>Your card is entered into Square's secure payment form and stored by Square. {biz.name} never sees or stores your full card number. Payments are processed through Square.</p>
+  </section>
+
+  <section id="a4"><h2><span>4</span>Changes and questions</h2>
+    <p>This authorization lasts until you ask us to remove your card. You can do that, or dispute a charge, by calling or texting <a href={telHref}>{biz.phone}</a> or emailing <a href={`mailto:${biz.email}`}>{biz.email}</a>. Removing your card can mean we can't hold future appointments for you.</p>
+  </section>
+</Legal>

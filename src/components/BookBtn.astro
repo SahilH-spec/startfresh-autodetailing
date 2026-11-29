@@ -3,4 +3,4 @@ import { biz } from '../data/business';
 interface Props { class?: string; label?: string }
 const { class: cls = 'btn', label = 'Book Now' } = Astro.props;
 ---
-<a class={cls} href={biz.bookUrl} target="_blank" rel="noopener">{label}</a>
+<a class={cls} href={biz.bookUrl}>{label}</a>

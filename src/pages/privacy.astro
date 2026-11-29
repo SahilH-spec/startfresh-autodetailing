@@ -22,7 +22,7 @@ const mail = `mailto:${biz.email}`;
     <ul>
       <li>We collect what we need to schedule and do your detail: contact details, service address, vehicle details and any photos you send.</li>
       <li>We don't sell your information, and we never share your phone number for anyone else's marketing.</li>
-      <li>Booking and card details are handled by Square. Card numbers never pass through our website.</li>
+      <li>Card details are handled by Square. Card numbers never pass through our website or our systems.</li>
       <li>Our website uses Google and Meta tools to measure visits and our ads. You can opt out (Section 7).</li>
       <li>Texts are about your booking. Reply STOP any time.</li>
       <li>Email <a href={mail}>{biz.email}</a> to see, correct or delete your information.</li>
@@ -85,8 +85,8 @@ const mail = `mailto:${biz.email}`;
   <section id="p6"><h2><span>6</span>Who we share it with</h2>
     <p>We don't sell your personal information. We share it only as needed to run our business:</p>
     <ul>
-      <li><strong>Website hosting</strong> (Cloudflare), which serves this website.</li>
-      <li><strong>Square</strong>, which runs our online booking, appointment reminders, customer records and payment processing, and handles your card details.</li>
+      <li><strong>Cloudflare</strong>, which hosts this website and our booking and customer records system, and runs a spam check (Turnstile) on the booking form.</li>
+      <li><strong>Square</strong>, which processes payments and securely stores the card you save at booking.</li>
       <li><strong>Google and Meta</strong>, through the website tools described in Section 7.</li>
       <li><strong>Email, text and scheduling providers</strong> that deliver our messages and calendar.</li>
       <li><strong>Professional advisers and insurers</strong>, such as accountants, lawyers and insurance companies, when needed for a claim or for our records.</li>
@@ -100,7 +100,7 @@ const mail = `mailto:${biz.email}`;
     <ul>
       <li><strong>Google Tag Manager and Google Ads</strong>, to see how visitors find and use our site and to measure whether our Google ads lead to bookings, calls or texts.</li>
       <li><strong>Meta Pixel</strong>, to measure our Facebook and Instagram ads and, in some cases, show our ads to people who have visited our site.</li>
-      <li><strong>Square</strong>, whose booking page and widget may set their own cookies to run the booking flow.</li>
+      <li><strong>Square and Cloudflare Turnstile</strong>, whose card form and spam check on our booking page may set their own cookies to work.</li>
     </ul>
     <p>These tools receive information such as the pages you view, the buttons you tap (for example, "Book Now", call or text), your IP address and browser details. Google and Meta handle this information under their own privacy policies.</p>
     <p><strong>Your choices:</strong> you can block or delete cookies in your browser settings, use your browser's tracking protection, manage Google ad personalization at <a href="https://myadcenter.google.com/" rel="noopener">myadcenter.google.com</a>, and manage Meta ad preferences in your Facebook or Instagram settings. Our site works without these cookies.</p>

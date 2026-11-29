@@ -20,6 +20,6 @@ export const serviceSchema = (o: { name: string; description: string; path: stri
     priceCurrency: 'USD',
     lowPrice: o.low,
     highPrice: o.high,
-    url: biz.bookUrl,
+    url: `${biz.url}${biz.bookUrl}`,
   },
 });

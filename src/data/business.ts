@@ -9,15 +9,14 @@ export const biz = {
   email: 'info@startfreshauto.com',
   city: 'Garland',
   region: 'TX',
-  bookUrl: 'https://app.squareup.com/appointments/book/7mpxuglxq3i4wy/LPJ7BN58FR9GA/start',
+  bookUrl: '/book/', // our own booking page (talks to the CRM at os.startfreshauto.com)
   giftCardUrl: 'https://app.squareup.com/gift/MLZTAQD8Y9HGQ/order/',
-  squareWidget: 'https://square.site/appointments/buyer/widget/7mpxuglxq3i4wy/LPJ7BN58FR9GA.js',
-  hours: 'Saturday and Sunday, first appointments around 8–9 am',
-  hoursShort: 'Sat & Sun from about 8 am',
+  hours: 'Saturday and Sunday, 8 am to 6 pm',
+  hoursShort: 'Sat & Sun, 8 am–6 pm',
   visitMinimum: 100,
   // Drop-off at our garage in Garland. The address is never published: it's texted when the booking is confirmed.
-  dropOffWindow: 'Saturday and Sunday, 8 am to 8 pm',
-  dropOffShort: 'Sat & Sun, 8 am–8 pm',
+  dropOffWindow: 'Saturday and Sunday, 8 am to 6 pm',
+  dropOffShort: 'Sat & Sun, 8 am–6 pm',
   dropOffWhere: 'our garage in Garland',
   // Tracking IDs carried over from the previous site
   gtmId: 'GTM-KSDKJ56F',
@@ -164,7 +163,7 @@ export const dropOff = {
   steps: [
     { h: 'Book and choose drop-off', p: 'Pick drop-off when you book online, or tell us by text. Same packages, same prices.' },
     { h: 'We confirm and text the address', p: 'We confirm your booking by text and send the drop-off address and time.' },
-    { h: 'Drop off your car and keys', p: 'Drop-off is on Saturdays and Sundays, 8 am to 8 pm. We walk around the car with you and photograph it, then you’re free to go.' },
+    { h: 'Drop off your car and keys', p: 'Drop-off is on Saturdays and Sundays, 8 am to 6 pm. We walk around the car with you and photograph it, then you’re free to go.' },
     { h: 'Pick up, check it, then pay', p: 'We text you when it’s ready. You walk through the finished car with us before your card is charged.' },
   ],
   why: [
@@ -210,9 +209,9 @@ export const faqs: Record<string, Faq> = {
   deposit: { q: 'Do I pay anything up front?', a: "No deposit. We save your card when you book and charge it only after you've walked through the finished car. Pay by card, Apple Pay, Google Pay or cash." },
   cancel: { q: "What's your cancellation policy?", a: 'Free with 24+ hours’ notice. Less than 24 hours, or a no-show, is a $40 fee charged to the saved card. Weather reschedules are always free.' },
   minimum: { q: 'Is there a minimum?', a: 'Yes, $100 for any single visit. Every package we offer is above that, so it only matters if you add a small extra on its own.' },
-  where: { q: 'Where do you work?', a: "Two options. Mobile: in your driveway, garage or a private parking spot you're allowed to use, within about 30 minutes of Garland (never on a street or sidewalk). Drop-off: at our garage in Garland, between 8 am and 8 pm." },
-  hours: { q: 'When are you available?', a: 'Mobile appointments are on Saturdays and Sundays, with first appointments around 8–9 am. Drop-off at our Garland garage is on Saturdays and Sundays, 8 am to 8 pm. Open slots show on the booking page.' },
-  dropOff: { q: 'Can I drop my car off instead?', a: 'Yes. You can drop off at our garage in Garland on Saturdays and Sundays, 8 am to 8 pm. Same packages, same prices, no travel fee. Once you book, we confirm by text and send the drop-off address, then text again when the car is ready.' },
+  where: { q: 'Where do you work?', a: "Two options. Mobile: in your driveway, garage or a private parking spot you're allowed to use, within about 30 minutes of Garland (never on a street or sidewalk). Drop-off: at our garage in Garland, between 8 am and 6 pm." },
+  hours: { q: 'When are you available?', a: 'Mobile and drop-off appointments are on Saturdays and Sundays, 8 am to 6 pm. Open slots show on the booking page.' },
+  dropOff: { q: 'Can I drop my car off instead?', a: 'Yes. You can drop off at our garage in Garland on Saturdays and Sundays, 8 am to 6 pm. Same packages, same prices, no travel fee. Once you book, we confirm by text and send the drop-off address, then text again when the car is ready.' },
   garage: { q: 'Where is your garage?', a: 'In Garland. We send the drop-off address by text when we confirm your booking.' },
   plan: { q: 'Why do plans start with a Full Detail?', a: 'The plan visit is a lighter clean designed to keep a clean car clean. Starting with a Full Detail resets the car so every plan visit takes 60–90 minutes instead of three hours.' },
   twoCars: { q: 'Can I book more than one car?', a: 'Yes. A second vehicle at the same address on the same day is 10% off. The lower-priced vehicle gets the discount.' },

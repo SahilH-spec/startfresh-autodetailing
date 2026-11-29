@@ -16,7 +16,7 @@ interface Props {
   schema?: Record<string, unknown>[];
   noindex?: boolean;
   ogImage?: string;
-  /** Main button in the sticky phone bar. Defaults to Book Now (Square). */
+  /** Main button in the sticky phone bar. Defaults to Book Now (/book/). */
   mbarCta?: { href: string; label: string };
 }
 
@@ -50,7 +50,7 @@ const business = {
   paymentAccepted: 'Credit Card, Apple Pay, Google Pay, Cash',
   address: { '@type': 'PostalAddress', addressLocality: biz.city, addressRegion: biz.region, addressCountry: 'US' },
   areaServed: areas.schema.map((name) => ({ '@type': 'City', name })),
-  potentialAction: { '@type': 'ReserveAction', target: biz.bookUrl },
+  potentialAction: { '@type': 'ReserveAction', target: `${biz.url}${biz.bookUrl}` },
 };
 
 const breadcrumbSchema = crumbs.length
@@ -121,14 +121,14 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
         {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
       </nav>
       <a class="call" href={telHref}>{biz.phone}</a>
-      <a class="btn sm" href={biz.bookUrl} target="_blank" rel="noopener">Book Now</a>
+      <a class="btn sm" href={biz.bookUrl}>Book Now</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <nav class="mnav" id="mnav" aria-label="Mobile">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
       <a href={telHref}>Call {biz.phone}</a>
       <a href={smsHref}>Text {biz.phone}</a>
-      <a class="btn" href={biz.bookUrl} target="_blank" rel="noopener">Book Now</a>
+      <a class="btn" href={biz.bookUrl}>Book Now</a>
     </nav>
   </header>
 
@@ -182,10 +182,20 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
     <a class="btn ghost" href={smsHref} aria-label={`Text ${biz.phone}`}>Text</a>
     {mbarCta
       ? <a class="btn" href={mbarCta.href}>{mbarCta.label}</a>
-      : <a class="btn" href={biz.bookUrl} target="_blank" rel="noopener">Book Now</a>}
+      : <a class="btn" href={biz.bookUrl}>Book Now</a>}
   </div>
 
   <script is:inline define:vars={{ bookLabel: biz.adsBookLabel, callLabel: biz.adsCallLabel }}>
+    (function () {
+      // Keep ad/campaign IDs from the landing page for the booking form (sent to the CRM with the booking).
+      try {
+        var q = new URLSearchParams(location.search), keys = ['utm_source', 'utm_medium', 'utm_campaign', 'gclid', 'fbclid'];
+        if (keys.some(function (k) { return q.get(k); })) {
+          var u = {}; keys.forEach(function (k) { if (q.get(k)) u[k] = q.get(k); });
+          sessionStorage.setItem('sf_utm', JSON.stringify(u));
+        }
+      } catch (e) {}
+    })();
     (function () {
       var btn = document.querySelector('.menu-btn'), menu = document.getElementById('mnav');
       if (btn && menu) {
@@ -198,14 +208,14 @@ const jsonLd = [business, breadcrumbSchema, ...schema].filter(Boolean);
         menu.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
       }
-      // Conversion tracking: Square booking, gift card, call and text taps.
+      // Click tracking: Book Now taps, gift card, call and text. The booking conversion itself fires on /book/ when a booking is saved.
       // Pushes GA4-style events to the dataLayer (for GTM) and fires the Google Ads + Meta conversions.
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a) return;
         var h = a.getAttribute('href') || '', ev = null, label = null;
         if (/squareup\.com\/gift/.test(h)) { ev = 'click_gift_card'; }
-        else if (/squareup\.com\/appointments|square\.site/.test(h)) { ev = 'click_book'; label = bookLabel; }
+        else if (/^\/book\/?(#.*)?$/.test(h)) { ev = 'click_book'; }
         else if (/^tel:/i.test(h)) { ev = 'click_call'; label = callLabel; }
         else if (/^sms:/i.test(h)) { ev = 'click_text'; label = callLabel; }
         if (!ev) return;
