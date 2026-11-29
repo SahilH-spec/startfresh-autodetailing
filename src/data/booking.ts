@@ -1,4 +1,4 @@
-// Booking setup for the custom booking page (DRAFT: /book-draft/).
+// Booking setup for the booking page (/book/).
 // Services, prices, durations, add-ons and rules carried over from the old Square booking setup.
 // Plan: the CRM (Cloudflare D1 + Google Calendar sync) becomes the source of truth for these and for
 // open times; Square is used only to save the card on file and take payment. Until the CRM API exists,
@@ -39,10 +39,12 @@ export const turnstileSiteKey = '0x4AAAAAAGYzaG_vOxCOBx4Q';
 // Square Web Payments SDK: tokenizes the card in the browser; the CRM saves it on file. Same Square app
 // as the CRM ("Start Fresh CRM"). For launch, switch env to 'production' and use the Production
 // Application ID; the location is Start Fresh Auto, Garland. Leave appId '' to hide the card form.
+// Must match the CRM's SQUARE_ENV: a card token from one environment can't be saved in the other.
+// Sandbox values for testing: env 'sandbox', appId 'sandbox-sq0idb-EpXnD-5LwpK4PagigYB3Vg', locationId ''.
 export const square = {
-  env: 'sandbox' as 'sandbox' | 'production',
-  appId: 'sandbox-sq0idb-EpXnD-5LwpK4PagigYB3Vg',
-  locationId: '', // sandbox: optional for saving cards; production: 'LPJ7BN58FR9GA'
+  env: 'production' as 'sandbox' | 'production',
+  appId: 'sq0idp-4YAI4G6-SupjH_o1AGLVOg',
+  locationId: 'LPJ7BN58FR9GA', // Start Fresh Auto, Garland
 };
 
 // Consent wording (chat's L4 copy, CRM seed/app.json). The page shows these exact words and sends them
@@ -56,8 +58,8 @@ export const consentText = {
 
 export const howHeardOptions = ['Google', 'Facebook', 'Instagram', 'Nextdoor', 'Friend or family', 'Saw our vehicle', 'Flyer or card', 'Other'];
 
-// Card-on-file authorization form (Square). Replace with the real form link when it's ready.
-export const cardAuthUrl = '/card-authorization-draft/';
+// Card-on-file authorization, linked from the booking page's checkbox.
+export const cardAuthUrl = '/card-authorization/';
 export const cardAuthText =
   'I authorize Start Fresh Auto Detailing to save my card on file with Square and to charge it for the final price of this service after I have approved it, any add-ons or changes I approve, and the $40 late-cancellation or no-show fee described in the booking policy.';
 

@@ -9,9 +9,8 @@ export const biz = {
   email: 'info@startfreshauto.com',
   city: 'Garland',
   region: 'TX',
-  bookUrl: 'https://app.squareup.com/appointments/book/7mpxuglxq3i4wy/LPJ7BN58FR9GA/start',
+  bookUrl: '/book/', // our own booking page (talks to the CRM at os.startfreshauto.com)
   giftCardUrl: 'https://app.squareup.com/gift/MLZTAQD8Y9HGQ/order/',
-  squareWidget: 'https://square.site/appointments/buyer/widget/7mpxuglxq3i4wy/LPJ7BN58FR9GA.js',
   hours: 'Saturday and Sunday, 8 am to 6 pm',
   hoursShort: 'Sat & Sun, 8 am–6 pm',
   visitMinimum: 100,
