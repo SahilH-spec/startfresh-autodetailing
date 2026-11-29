@@ -34,3 +34,13 @@ npm run build    # outputs ./dist
 **Cloudflare Workers (static assets):** `wrangler.jsonc` is included, so run `npm run deploy`, or connect the repo under Workers & Pages → Create → Import a repository.
 
 Set the `www` → apex redirect with a Cloudflare Redirect Rule (dashboard), not in `_redirects`.
+
+## Draft: custom booking page (not live)
+
+`/book-draft/` (with `/card-authorization-draft/`) is the custom booking flow that replaces Square booking. Both are noindex, left out of the sitemap and not linked from the site.
+
+- Services, prices, rules, promo, consent wording, Turnstile key and Square settings live in **`src/data/booking.ts`**.
+- It talks to the CRM at `https://os.startfreshauto.com/api/public` (contract: `docs/WEBSITE_BOOKING.md` in the startfresh-CRM repo): open times from `/availability`, bookings posted to `/bookings` with photos, the Square card token and the Turnstile token.
+- Square is used only to save the card (Web Payments SDK, currently **sandbox**). For launch, set `square.env` to `production`, the Production Application ID, and location `LPJ7BN58FR9GA`.
+- The CRM only accepts requests from startfreshauto.com, www and localhost:4321, so Cloudflare preview URLs can't load times or book.
+- Set `apiBase` to `''` to run the page offline (times from the rules, nothing saved).
