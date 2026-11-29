@@ -17,7 +17,7 @@ Almost everything lives in one file: **`src/data/business.ts`**. That includes p
 
 ## Pages
 
-`/` · `/services/` · `/full-detail/` · `/interior-detailing/` · `/exterior-detailing/` · `/maintenance-plans/` · `/mobile-detailing/` · `/pricing/` · `/service-areas/` · `/gallery/` · `/about/` · `/faq/` · `/book/` · `/terms/` · `/privacy/` · 404
+`/` · `/services/` · `/full-detail/` · `/interior-detailing/` · `/exterior-detailing/` · `/maintenance-plans/` · `/mobile-detailing/` · `/pricing/` · `/locations/` · `/gallery/` · `/about/` · `/faq/` · `/book/` · `/terms/` · `/privacy/` · 404
 
 ## Run locally
 
