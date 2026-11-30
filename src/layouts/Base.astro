@@ -47,7 +47,7 @@ const business = {
   email: biz.email,
   priceRange: '$129–$349',
   currenciesAccepted: 'USD',
-  paymentAccepted: 'Credit Card, Apple Pay, Google Pay, Cash',
+  paymentAccepted: 'Credit Card, Cash',
   address: { '@type': 'PostalAddress', addressLocality: biz.city, addressRegion: biz.region, addressCountry: 'US' },
   areaServed: areas.schema.map((name) => ({ '@type': 'City', name })),
   potentialAction: { '@type': 'ReserveAction', target: `${biz.url}${biz.bookUrl}` },

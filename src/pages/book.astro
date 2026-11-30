@@ -73,7 +73,7 @@ const faqItems = [faqs.deposit, faqs.cancel, faqs.hours, faqs.minimum];
                 <input type="radio" name="where" value="mobile" checked />
                 <span class="bk-way-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span>
                 <span class="bk-way-t">Mobile: we come to you</span>
-                <span class="bk-way-d">In your driveway, garage or private lot within about 30 minutes of Garland. No water or power needed.</span>
+                <span class="bk-way-d">In your driveway, garage or private lot within about 30 minutes of Garland. Needs an outdoor water tap and power outlet.</span>
               </label>
               <label class="bk-way">
                 <input type="radio" name="where" value="dropoff" />
@@ -112,7 +112,7 @@ const faqItems = [faqs.deposit, faqs.cancel, faqs.hours, faqs.minimum];
               <div class="bk-field"><label for="fLast">Last name</label><input id="fLast" name="last" autocomplete="family-name" required /></div>
             </div>
             <div class="bk-row">
-              <div class="bk-field"><label for="fPhone">Mobile phone</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(214) 555-0123" required /><small class="bk-hint" style="margin:0">We'll text your estimate and updates here if you tick the box on the last step.</small></div>
+              <div class="bk-field"><label for="fPhone">Mobile phone</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(214) 555-0123" required /><small class="bk-hint" style="margin:0">We'll text your estimate and booking updates here. Reply STOP any time to opt out.</small></div>
               <div class="bk-field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required /></div>
             </div>
 
@@ -143,15 +143,15 @@ const faqItems = [faqs.deposit, faqs.cancel, faqs.hours, faqs.minimum];
                   </div>
                 </div>
                 <div class="bk-field">
-                  <span class="bk-lbl">Outdoor water and power? <span class="opt">nice to have</span></span>
+                  <span class="bk-lbl">Outdoor water tap and power outlet we can use? <span class="opt">required for mobile</span></span>
                   <div class="bk-pills" role="radiogroup">
-                    <label><input type="radio" name="utils" value="Both" checked /><span>Both</span></label>
-                    <label><input type="radio" name="utils" value="One" /><span>One</span></label>
-                    <label><input type="radio" name="utils" value="Neither" /><span>Neither</span></label>
+                    <label><input type="radio" name="utils" value="Both" checked /><span>Yes, both</span></label>
+                    <label><input type="radio" name="utils" value="Not sure" /><span>Not sure</span></label>
+                    <label><input type="radio" name="utils" value="Neither" /><span>No</span></label>
                   </div>
                 </div>
               </div>
-              <p class="bk-hint">We never work on a street or sidewalk. No hose or outlet? No problem, our rinseless method works without them.</p>
+              <p class="bk-hint">We never work on a street or sidewalk. Mobile appointments need an outdoor water tap and a power outlet near the vehicle. Don't have both? Choose drop-off at our Garland garage instead.</p>
             </fieldset>
 
             <div class="bk-field">
@@ -205,8 +205,7 @@ const faqItems = [faqs.deposit, faqs.cancel, faqs.hours, faqs.minimum];
             <p class="bk-msg warn" id="agreeMsg" aria-live="polite"></p>
 
             <h3 class="bk-h3">How we keep in touch <span class="opt">optional</span></h3>
-            <p class="bk-sub" style="margin-bottom:0">Not needed to book. Without text consent we send your estimate and updates by email.</p>
-            <label class="bk-check"><input type="checkbox" name="consentTexts" id="fTexts" /><span>{consentText.texts}</span></label>
+            <p class="bk-sub" style="margin-bottom:0">{consentText.texts}</p>
             <label class="bk-check"><input type="checkbox" name="consentMarketing" id="fMarketing" /><span>{consentText.marketing}</span></label>
 
             <div id="ts" class="bk-ts"></div>
@@ -624,7 +623,7 @@ const faqItems = [faqs.deposit, faqs.cancel, faqs.hours, faqs.minimum];
         website_url: f.website_url.value || undefined, // honeypot: real people leave it empty
         consent: {
           policy: $('fAgree').checked, cardOnFile: $('fCardAuth').checked,
-          texts: $('fTexts').checked, marketing: $('fMarketing').checked,
+          texts: true, marketing: $('fMarketing').checked,
           wording: { texts: cfg.consent.texts, marketing: cfg.consent.marketing, terms: cfg.consent.terms, card_on_file: cfg.consent.card_on_file },
           version: cfg.consent.version, pageUrl: location.href, at: new Date().toISOString(),
         },

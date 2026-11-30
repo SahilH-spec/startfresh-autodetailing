@@ -1,5 +1,5 @@
 // Booking setup for the booking page (/book/).
-// Services, prices, durations, add-ons and rules carried over from the old Square booking setup.
+// Services, prices, durations, add-ons and rules (originally carried over from the old Square booking setup, which is retired).
 // Plan: the CRM (Cloudflare D1 + Google Calendar sync) becomes the source of truth for these and for
 // open times; Square is used only to save the card on file and take payment. Until the CRM API exists,
 // the page uses the values and rules in this file.
@@ -49,9 +49,9 @@ export const square = {
 
 // Consent wording (chat's L4 copy, CRM seed/app.json). The page shows these exact words and sends them
 // with the booking, so the CRM stores what the customer actually saw. Bump the version when wording changes.
-export const consentVersion = 'website-booking-2026-11-30';
+export const consentVersion = 'website-booking-2026-11-30-r2';
 export const consentText = {
-  texts: 'Text me about this booking (estimate, confirmation, reminders, arrival updates and invoice) from Start Fresh Auto Detailing. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.',
+  texts: 'By booking, you agree to receive texts from Start Fresh Auto Detailing about this booking (estimate, confirmation, reminders, arrival updates and invoice). Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent isn\'t a condition of purchase.',
   marketing: "Send me occasional review requests, offers and service reminders from Start Fresh Auto Detailing by text and email. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out. Consent isn't required to book.",
   terms: 'I agree to the booking policy, the Terms & Conditions (startfreshauto.com/terms) and the Privacy Policy (startfreshauto.com/privacy).',
 };
@@ -61,7 +61,7 @@ export const howHeardOptions = ['Google', 'Facebook', 'Instagram', 'Nextdoor', '
 // Card-on-file authorization, linked from the booking page's checkbox.
 export const cardAuthUrl = '/card-authorization/';
 export const cardAuthText =
-  'I authorize Start Fresh Auto Detailing to save my card on file with Square and to charge it for the final price of this service after I have approved it, any add-ons or changes I approve, and the $40 late-cancellation or no-show fee described in the booking policy.';
+  'I authorize Start Fresh Auto Detailing to save my card on file with Square and to charge it for the final price of this service after I have approved it, any add-ons or changes I approve, and the $40 late-cancellation or no-show fee that may apply under the booking policy. I understand the saved card is charged unless I pay in cash.';
 
 export type SizeId = 'sedan' | 'mid' | 'large' | 'xl';
 export const bookingSizes: { id: SizeId; name: string; eg: string }[] = [
@@ -186,14 +186,14 @@ export const maintenanceAddOns = [
 
 // Booking policy shown before booking, split into its sections.
 export const bookingPolicy: [string, string][] = [
-  ['Booking', "Your card is saved securely with Square to hold your time. Nothing is charged until the job is done. We confirm your final price by text from your photos, or on site before we start if there are no photos, and you'll sign a short service agreement before we begin."],
+  ['Booking', "Your card is saved securely to hold your time. Nothing is charged until the job is done. We confirm your final price by text from your photos, or on site before we start if there are no photos, and you'll sign a short service agreement and vehicle inspection form (through Jotform) before we begin."],
   ['Cancellations', "Free with 24+ hours' notice. Within 24 hours or a no-show, a $40 fee may be charged to your card on file."],
   ['Weather', 'Rain, freezing temps or unsafe weather means a free reschedule.'],
-  ['Pricing', 'Prices are starting prices by vehicle size. Add-ons, condition charges and travel fees (free within about 30 minutes of Garland, $20 for 30–45 minutes, $40 for 45–60 minutes) are confirmed before we start. $100 minimum per visit. 10% off a second vehicle at the same address, same day.'],
-  ['Payment', 'By booking, you authorize us to charge your saved card for the final price, any changes you approve, and late-cancellation or no-show fees.'],
-  ['Site', "A driveway, garage or private lot we're allowed to use, plus HOA or property permission if required. No hose or outlet needed unless we tell you. We never work on a street or sidewalk."],
+  ['Pricing', 'Prices are starting prices by vehicle size. Add-ons, condition charges and travel fees (none within about 30 minutes of Garland; farther out we quote it on your estimate) are confirmed with you before we start. $100 minimum per visit. 10% off each additional vehicle at the same address, same day.'],
+  ['Payment', 'By booking, you authorize us to charge your saved card for the final price and any changes you approve, unless you pay in cash. A late-cancellation or no-show fee may also be charged to it.'],
+  ['Site', "A driveway, garage or private lot we're allowed to use, plus HOA or property permission if required. Mobile jobs need an outdoor water tap and a power outlet we can use near the vehicle; if you don't have both, choose drop-off. We never work on a street or sidewalk."],
   ['Your vehicle', "Please remove valuables. We inspect and photograph the vehicle before starting and aren't responsible for pre-existing damage or conditions. Some stains, odors and scratches can't be fully removed; we'll tell you first."],
   ['Our promise', "Missed something? Tell us within 48 hours and we'll fix it free. Report any damage within 24 hours with photos. We may stop a job for safety, biohazards or abuse."],
   ['Photos', 'We may use before/after photos (no plates or faces) unless you opt out.'],
-  ['Privacy & texts', "We use your info only to schedule, perform and follow up on your service, and we never sell it. We text you only if you tick the box for it; otherwise we use email. Reply STOP to opt out."],
+  ['Privacy & texts', "We use your info only to schedule, perform and follow up on your service, and we never sell it. We text you about your booking (confirmation, reminders, arrival and invoice). Message frequency varies; message and data rates may apply. Reply STOP to opt out at any time. Offers and review requests are sent only if you tick the optional box."],
 ];
