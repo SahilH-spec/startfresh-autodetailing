@@ -17,14 +17,14 @@ const mail = `mailto:${biz.email}`;
   intro="The agreement between you and Start Fresh Auto Detailing when you book a detail or join a maintenance plan."
   path="/terms/"
   toc={toc}
-  updated="November 28, 2026"
+  updated="November 30, 2026"
 >
   <div class="summary">
     <h2>The short version</h2>
     <ul>
-      <li>No deposit. We save your card at booking and charge it only after you've walked through the finished car.</li>
-      <li>Cancel or reschedule free with 24 hours' notice. Later than that, or a no-show, is a $40 fee.</li>
-      <li>Mobile: you provide a driveway, garage or private spot we're allowed to use. Water and power are optional. Drop-off: you bring the car to our Garland garage on a weekend, between 8 am and 6 pm.</li>
+      <li>No deposit. We save your card at booking and charge it only after you've walked through the finished car, unless you pay in cash.</li>
+      <li>Cancel or reschedule free with 24 hours' notice. Later than that, or a no-show, a $40 fee may be charged to your saved card.</li>
+      <li>Mobile: you provide a driveway, garage or private spot we're allowed to use, plus an outdoor water tap and a power outlet we can use. Drop-off: you bring the car to our Garland garage on a weekend, between 8 am and 6 pm.</li>
       <li>Prices assume the condition in your photos. If the car is very different, we quote the difference before continuing, and you can decline.</li>
       <li>Missed something? Tell us within 48 hours and we'll come back and fix it free.</li>
       <li>Plans have a 3-month minimum, then you can cancel any time before your next billing date.</li>
@@ -40,7 +40,7 @@ const mail = `mailto:${biz.email}`;
   <section id="t2"><h2><span>2</span>Pricing</h2>
     <ul>
       <li><strong>Package prices.</strong> Package prices are set by vehicle size and assume the condition shown in your photos or described when booking. Add-ons are added on top and confirmed with you before we start.</li>
-      <li><strong>Travel.</strong> Drop-off at our Garland garage has no travel fee. For mobile appointments, there's no travel fee within about 30 minutes' drive of Garland. For addresses farther out, we'll quote a travel fee before booking, or we may decline.</li>
+      <li><strong>Travel.</strong> Drop-off at our Garland garage has no travel fee. For mobile appointments, there's no travel fee within about 30 minutes' drive of Garland. For addresses farther out, we'll quote a travel fee on your estimate before you approve it, or we may decline.</li>
       <li><strong>Minimum.</strong> Each visit has a ${biz.visitMinimum} minimum.</li>
       <li><strong>Price changes.</strong> We may change our prices at any time. Price changes don't affect a booking we've already confirmed.</li>
     </ul>
@@ -54,8 +54,8 @@ const mail = `mailto:${biz.email}`;
   <section id="t4"><h2><span>4</span>Payment</h2>
     <ul>
       <li><strong>No deposit.</strong> We don't charge anything when you book.</li>
-      <li><strong>Card on file.</strong> When you book, you save a card through our payment processor and authorize us to charge it for (a) the final service price when the job is complete, (b) any changes you approve on the day, (c) late-cancellation or no-show fees under Section 5, and (d) maintenance plan charges under Section 14.</li>
-      <li><strong>When you're charged.</strong> Payment is due on completion, after we walk through the finished car with you. You can pay with your saved card, another card, Apple Pay, Google Pay or cash.</li>
+      <li><strong>Card on file.</strong> When you book, you save a card through our payment processor and authorize us to charge it for (a) the final service price when the job is complete, (b) any changes you approve on the day, (c) late-cancellation or no-show fees under Section 5, and (d) maintenance plan charges under Section 14. This is also described in our <a href="/card-authorization/">Card-on-File Authorization</a>, and repeated in the service agreement you sign before work starts.</li>
+      <li><strong>When you're charged.</strong> Payment is due on completion, after we walk through the finished car with you. We charge your saved card unless you pay in cash. If you pay in cash, the saved card stays on file only for the fees in Section 5 and plan charges under Section 14.</li>
       <li><strong>Declined payments.</strong> If your card is declined, payment is due within 3 days by another method we accept. We may pause plan visits or decline future bookings until any balance is paid.</li>
       <li><strong>Card security.</strong> Card details are handled by our payment processor. We never see or store your full card number.</li>
     </ul>
@@ -64,8 +64,8 @@ const mail = `mailto:${biz.email}`;
   <section id="t5"><h2><span>5</span>Cancellations, rescheduling and no-shows</h2>
     <ul>
       <li><strong>24 hours or more:</strong> cancel or reschedule for free.</li>
-      <li><strong>Less than 24 hours:</strong> a $40 late-cancellation fee is charged to your saved card.</li>
-      <li><strong>No-show:</strong> if we arrive and can't reach you, can't access the vehicle, or can't do the work because a requirement in Section 7 isn't met (for example, there's no permitted place to work, or an HOA or property manager asks us to leave), a $40 no-show fee is charged to your saved card.</li>
+      <li><strong>Less than 24 hours:</strong> a $40 late-cancellation fee may be charged to your saved card.</li>
+      <li><strong>No-show:</strong> if we arrive and can't reach you, can't access the vehicle, or can't do the work because a requirement in Section 7 isn't met (for example, there's no permitted place to work, or an HOA or property manager asks us to leave), a $40 no-show fee may be charged to your saved card.</li>
       <li><strong>Weather:</strong> weather reschedules are always free (Section 6).</li>
       <li><strong>If we cancel:</strong> if we need to cancel for a reason other than weather, we'll tell you as early as we can and offer the next available time. You won't be charged anything.</li>
     </ul>
@@ -81,9 +81,10 @@ const mail = `mailto:${biz.email}`;
     <ul>
       <li>A driveway, garage (with room to walk around the vehicle) or private parking spot we're allowed to use. We never work on a public street or sidewalk.</li>
       <li>HOA, landlord or apartment approval if your community requires it. You're responsible for any fines or penalties for work they don't permit.</li>
+      <li>An outdoor water tap and a power outlet we can use, within reach of the vehicle. If you don't have both, choose drop-off instead.</li>
       <li>Access to the vehicle: unlocked, or with keys available, at the start of the appointment.</li>
     </ul>
-    <p>Our rinseless method works without water or power. If an outdoor tap and outlet are handy, we may use them. We may switch the vehicle to accessory mode to operate windows, seats or lights, but we won't drive it. If it needs to be moved, you move it.</p>
+    <p>We use your water and power for the appointment, so please make sure the tap and outlet are working and reachable. If they aren't available when we arrive, we may be unable to do the work, and Section 5 may apply. We may switch the vehicle to accessory mode to operate windows, seats or lights, but we won't drive it. If it needs to be moved, you move it.</p>
     <p>We keep wash water off streets and out of storm drains, and we leave the work area as clean as we found it.</p>
     <h3>Drop-off appointments</h3>
     <ul>
@@ -101,6 +102,7 @@ const mail = `mailto:${biz.email}`;
 
   <section id="t9"><h2><span>9</span>Existing damage and limits of cleaning</h2>
     <p>We photograph the vehicle before starting. We're not responsible for existing conditions, including scratches, chips, dents, loose or broken trim, failing or thin paint and clear coat, aftermarket parts and wraps, worn or torn upholstery, cracked dashboards, or electrical and mechanical problems.</p>
+    <p><strong>Service agreement and inspection.</strong> Before work starts, we complete a vehicle inspection with you and ask you to review and sign our service agreement and inspection form (through Jotform), on site for mobile appointments or at drop-off. By signing, you confirm the pre-existing conditions noted, approve the final price, and agree to these Terms.</p>
     <p>Some stains, odors, scratches and water spots can't be fully removed by cleaning. We'll tell you before we start if we expect that. A service is complete when we've performed the work described for your package, even if a stain or mark remains.</p>
   </section>
 
@@ -137,7 +139,7 @@ const mail = `mailto:${biz.email}`;
     <ul>
       <li><strong>Founding customer:</strong> $25 off your first Full Detail, booked by December 31, 2026. One per customer.</li>
       <li><strong>Same-day plan sign-up:</strong> 10% off your first month when you join on the day of your Full Detail.</li>
-      <li><strong>Second vehicle:</strong> 10% off the second vehicle serviced at the same address on the same day. The lower-priced vehicle gets the discount.</li>
+      <li><strong>Additional vehicles:</strong> 10% off each additional vehicle serviced at the same address on the same day. The lower-priced vehicles get the discount.</li>
       <li><strong>Referrals:</strong> your friend gets $25 off their first detail, and you get $25 off your next one after their job is done.</li>
       <li><strong>Gift cards:</strong> digital gift cards are sent by text or email, have no expiration date and can't be redeemed for cash.</li>
     </ul>
@@ -149,7 +151,7 @@ const mail = `mailto:${biz.email}`;
   </section>
 
   <section id="t17"><h2><span>17</span>Text messages and email</h2>
-    <p>When you book with us or text us, you'll get booking texts from us, such as confirmations, reminders, "on the way" notices, receipts and follow-ups about your service. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Agreeing to texts is not a condition of purchase. Details are in our <a href="/privacy/#p5">Privacy Policy</a>.</p>
+    <p>When you book with us or text us, you'll get booking texts from us, such as confirmations, reminders, "on the way" notices, receipts and follow-ups about your service. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Agreeing to texts is not a condition of purchase. Offers and review requests are sent only if you opt in. Details are in our <a href="/privacy/#p5">Privacy Policy</a>.</p>
   </section>
 
   <section id="t18"><h2><span>18</span>Limitation of liability</h2>
